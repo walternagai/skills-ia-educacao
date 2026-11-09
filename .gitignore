@@ -8,3 +8,4 @@ manual/*.toc
 manual/*.fls
 manual/*.fdb_latexmk
 manual/*.synctex.gz
+.nova/
