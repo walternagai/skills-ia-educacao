@@ -5,6 +5,19 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.32] — 2026-11-09
+
+### Alterado
+- **Manual AvalIA revisado para o OpenCode v2.2.6** (antes: v2.0.27 / 1.18.x):
+  - `main.tex`: capa com edição (v0.10.32), data e versão do OpenCode; metadados do PDF; resumo da capa
+  - `cap6-modelos-gratuitos.tex`: catálogo gratuito recatalogado. Saíram `ling-3.0-flash-fin-free`, `muse-spark-1.3-contributor-free` e `nemotron-3-ultra-free`; permanecem com perfil `mimo-v2.6-flash-free` e `nemotron-3.5-lightning-free`; novos sem perfil: `deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `nemotron-3.5-super-vl-free`, `inkling-2-small-free`, `flint-40b-free`, `iceman-free`, `beam-free`, `crouton-alpha-free`. Matriz reduzida a dois modelos; exemplo de `opencode run -m` atualizado
+  - `cap4-instalacao.tex`: exemplo de versão e textos de provedores (OpenAI/Gemini) sem nomes de modelos obsoletos
+
+### Notas
+- Os perfis dos modelos novos não foram consolidados (sem benchmark/documentação verificável); o manual orienta validar cada um antes do uso avaliativo.
+
+---
+
 ## [0.10.31] — 2026-10-12
 
 ### Adicionado

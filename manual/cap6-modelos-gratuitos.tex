@@ -15,9 +15,9 @@ Um dos maiores obst{\'a}culos enfrentados por docentes de institui{\c c}{\~o}es 
 
 Para superar essa barreira de acesso e permitir que qualquer docente possa planejar aulas e construir instrumentos avaliativos sem {\^o}nus financeiro, o ecossistema \textbf{OpenCode} disponibiliza uma seleta camada de \textbf{modelos gratuitos da comunidade} (\emph{Free Tier / Community Models}). Esses modelos s{\~a}o mantidos e hospedados por grandes centros de pesquisa, cons{\'o}rcios abertos e pela infraestrutura do pr{\'o}prio ecossistema, oferecendo cotas generosas de requisi{\c c}{\~o}es di{\'a}rias.
 
-Vale registrar que os modelos n{\~a}o s{\~a}o criados pela Anomaly (empresa desenvolvedora do OpenCode): cada um {\'e} propriedade de seu respectivo laborat{\'o}rio de origem -- a fam{\'i}lia \textbf{Nemotron} {\'e} desenvolvida pela \textbf{NVIDIA} (arquitetura h{\'i}brida \emph{Transformer-Mamba} de mistura de especialistas), o \textbf{Ling} pelo laborat{\'o}rio \textbf{inclusionAI} (iniciativa de projetos abertos da \textbf{Ant Group}) e o \textbf{Muse Spark} pela \textbf{Meta} (modelo de racioc{\'i}nio). O OpenCode atua apenas como cliente que orquestra o acesso a esses modelos por meio dos identificadores \texttt{opencode/<modelo>}; durante o per{\'i}odo gratuito, cada provedor coleta dados de uso para aprimorar o modelo, o que o docente deve considerar {\`a} luz das diretrizes de privacidade do Cap{\'i}tulo~\ref{cap:etica-transparencia}.
+Vale registrar que os modelos n{\~a}o s{\~a}o criados pela Anomaly (empresa desenvolvedora do OpenCode): cada um {\'e} propriedade de seu respectivo laborat{\'o}rio de origem -- a fam{\'i}lia \textbf{Nemotron} {\'e} desenvolvida pela \textbf{NVIDIA}, o \textbf{Mimo} pela \textbf{Xiaomi}, o \textbf{GLM} pela \textbf{Zhipu AI} e o \textbf{DeepSeek} pela empresa de mesmo nome. O OpenCode atua apenas como cliente que orquestra o acesso a esses modelos por meio dos identificadores \texttt{opencode/<modelo>}; durante o per{\'i}odo gratuito, cada provedor coleta dados de uso para aprimorar o modelo, o que o docente deve considerar {\`a} luz das diretrizes de privacidade do Cap{\'i}tulo~\ref{cap:etica-transparencia}.
 
-Neste cap{\'i}tulo, analisamos os modelos gratuitos registrados no OpenCode em outubro de 2026, data desta revis{\~a}o. As descri{\c c}{\~o}es s{\~a}o orienta{\c c}{\~o}es de uso observadas no cat{\'a}logo e n{\~a}o substituem benchmarks independentes. Nomes, limites, disponibilidade, desempenho e pol{\'i}ticas de dados podem mudar; antes de uma atividade, confirme o cat{\'a}logo com \texttt{/models}. Os subagentes mencionados nas recomenda{\c c}{\~o}es (por exemplo, \path{@planejador-pedagogico} e \path{@construtor-de-avaliacoes}) s{\~a}o apresentados integralmente no Cap{\'i}tulo~\ref{cap:agentes-skills}.
+Neste cap{\'i}tulo, analisamos os modelos gratuitos registrados no OpenCode v2.2.6 em novembro de 2026, data desta revis{\~a}o. As descri{\c c}{\~o}es s{\~a}o orienta{\c c}{\~o}es de uso observadas no cat{\'a}logo e n{\~a}o substituem benchmarks independentes. Nomes, limites, disponibilidade, desempenho e pol{\'i}ticas de dados podem mudar; antes de uma atividade, confirme o cat{\'a}logo com \texttt{/models}. Os subagentes mencionados nas recomenda{\c c}{\~o}es (por exemplo, \path{@planejador-pedagogico} e \path{@construtor-de-avaliacoes}) s{\~a}o apresentados integralmente no Cap{\'i}tulo~\ref{cap:agentes-skills}.
 
 \begin{atencaopedagogica}
 \textbf{Gratuito n{\~a}o significa sem condi{\c c}{\~o}es}: modelos de acesso gratuito podem impor cotas, filas, limites de contexto ou coleta de dados para melhoria do servi{\c c}o. N{\~a}o envie dados pessoais ou trabalhos identific{\'a}veis apenas porque o modelo n{\~a}o cobra uma tarifa direta.
@@ -30,54 +30,27 @@ Consulte tamb{\'e}m a documenta{\c c}{\~a}o atual de provedores em \url{https://
 
 \section{An{\'a}lise dos Modelos Gratuitos do OpenCode}
 
-\subsection{Ling 3.0 Flash Fin Free}
-
-\begin{itemize}
-  \item \textbf{Identificador}: \path{opencode/ling-3.0-flash-fin-free};
-  \item \textbf{Perfil Arquitetural}: Modelo otimizado para velocidade de infer{\^e}ncia (\emph{flash}) e estrita precis{\~a}o num{\'e}rica, l{\'o}gica e quantitativa;
-   \item \textbf{For{\c c}as Pedag{\'o}gicas}: Respostas r{\'a}pidas e orientadas a tarefas quantitativas, como manipula{\c c}{\~a}o de tabelas, pontua{\c c}{\~o}es ponderadas e f{\'o}rmulas de avalia{\c c}{\~a}o; resultados num{\'e}ricos ainda precisam ser conferidos;
-   \item \textbf{Quando Usar}: Perfeito para o c{\'a}lculo e calibra{\c c}{\~a}o de notas em rubricas anal{\'i}ticas complexas e montagem de blueprints de prova com distribui{\c c}{\~a}o de pontos -- tanto em disciplinas quantitativas (estat{\'i}stica, matem{\'a}tica financeira) quanto em avalia{\c c}{\~o}es com pesos de qualquer {\'a}rea, como pesos de banca em Enfermagem e crit{\'e}rios de julgamento em Direito.
-\end{itemize}
-
 \subsection{Mimo V2.6 Flash Free}
 
 \begin{itemize}
   \item \textbf{Identificador}: \path{opencode/mimo-v2.6-flash-free};
   \item \textbf{Perfil Arquitetural}: Modelo vers{\'a}til, leve e equilibrado, com excelente alinhamento {\`a}s instru{\c c}{\~o}es fornecidas em l{\'i}ngua portuguesa;
   \item \textbf{For{\c c}as Pedag{\'o}gicas}: Reda{\c c}{\~a}o fluida, tom equilibrado (nem rob{\'o}tico, nem informal), facilidade para organizar respostas em t{\'o}picos e alta fidelidade aos esquemas de frontmatter das skills;
-  \item \textbf{Quando Usar}: O modelo ``faz-tudo'' para a rotina di{\'a}ria. Recomendado para a reda{\c c}{\~a}o de enunciados de quest{\~o}es discursivas, esbo{\c c}o de cronogramas semanais e media{\c c}{\~a}o de atividades ativas em sala de aula.
-\end{itemize}
-
-\subsection{Muse Spark 1.3 Free}
-
-\begin{itemize}
-  \item \textbf{Identificador}: \path{opencode/muse-spark-1.3-contributor-free};
-  \item \textbf{Perfil Arquitetural}: Modelo com calibra{\c c}{\~a}o voltada para idea{\c c}{\~a}o did{\'a}tica, est{\'i}mulo criativo e gera{\c c}{\~a}o de hip{\'o}teses, com rigor aprimorado na estrutura de sa{\'i}da;
-   \item \textbf{For{\c c}as Pedag{\'o}gicas}: Boa disposi{\c c}{\~a}o para gerar c{\'o}digo \LaTeX{} e tabelas Markdown estruturadas; a compila{\c c}{\~a}o e a revis{\~a}o sem{\^a}ntica continuam obrigat{\'o}rias;
-  \item \textbf{Quando Usar}: Constru{\c c}{\~a}o de rubricas anal{\'i}ticas tabuladas (\path{ia-educacao-rubrica}), confec{\c c}{\~a}o de exames formais que exigem diagramas ou equa{\c c}{\~o}es matem{\'a}ticas rigorosas, e fase de \emph{brainstorming} com a skill \path{ia-educacao-design-problema}.
-\end{itemize}
-
-\subsection{Nemotron 3 Ultra Free}
-
-\begin{itemize}
-  \item \textbf{Identificador}: \path{opencode/nemotron-3-ultra-free};
-   \item \textbf{Perfil Arquitetural}: Modelo da NVIDIA com arquitetura de mistura de especialistas (\emph{MoE}) e arquitetura h{\'i}brida \emph{Transformer-Mamba}, conforme a descri{\c c}{\~a}o do provedor na data de consulta;
-   \item \textbf{For{\c c}as Pedag{\'o}gicas}: Pode ser uma op{\c c}{\~a}o para tarefas de c{\'o}digo, racioc{\'i}nio l{\'o}gico e demonstra{\c c}{\~o}es formais; valide a qualidade no problema espec{\'i}fico antes de usar a resposta em uma avalia{\c c}{\~a}o;
-   \item \textbf{Quando Usar}: Avalia{\c c}{\~a}o de projetos t{\'e}cnicos em Computa{\c c}{\~a}o e Engenharias, resolu{\c c}{\~a}o anal{\'i}tica de exerc{\'i}cios avan{\c c}ados e auditoria cr{\'i}tica de gabaritos com o subagente \path{@construtor-de-avaliacoes}. Para tarefas predominantemente textuais (an{\'a}lise de fontes, pareceres, laudos), qualquer modelo da lista desempenha bem a fun{\c c}{\~a}o; comece pelo Mimo V2.6 Flash Free.
+  \item \textbf{Quando Usar}: O modelo ``faz-tudo'' para a rotina di{\'a}ria. Recomendado para a reda{\c c}{\~a}o de enunciados de quest{\~o}es discursivas, esbo{\c c}o de cronogramas semanais, montagem de rubricas e media{\c c}{\~a}o de atividades ativas em sala de aula.
 \end{itemize}
 
 \subsection{Nemotron 3.5 Lightning Free}
 
 \begin{itemize}
   \item \textbf{Identificador}: \path{opencode/nemotron-3.5-lightning-free};
-  \item \textbf{Perfil Arquitetural}: Variante de resposta quase instant{\^a}nea da fam{\'i}lia Nemotron, combinando a for{\c c}a l{\'o}gica da arquitetura com lat{\^e}ncia ultrabaixa;
-   \item \textbf{For{\c c}as Pedag{\'o}gicas}: Devolutivas r{\'a}pidas em fra{\c c}{\~o}es de segundo, mantendo coer{\^e}ncia tanto em disciplinas quantitativas quanto em tarefas textuais de qualquer {\'a}rea do conhecimento;
-   \item \textbf{Quando Usar}: Sess{\~o}es interativas em tempo real (como a gera{\c c}{\~a}o din{\^a}mica de testes conceituais durante a aula para \emph{Peer Instruction} via \path{ia-educacao-peer-instruction}) e devolu{\c c}{\~a}o r{\'a}pida de feedback para m{\'u}ltiplos estudantes.
+  \item \textbf{Perfil Arquitetural}: Variante de resposta r{\'a}pida da fam{\'i}lia Nemotron, da NVIDIA, voltada a baixa lat{\^e}ncia;
+  \item \textbf{For{\c c}as Pedag{\'o}gicas}: Devolutivas {\'a}geis, adequadas a intera{\c c}{\~o}es curtas e repetidas; valide a qualidade no seu caso antes de adotar a resposta;
+  \item \textbf{Quando Usar}: Sess{\~o}es interativas em tempo real (como a gera{\c c}{\~a}o din{\^a}mica de testes conceituais durante a aula para \emph{Peer Instruction} via \path{ia-educacao-peer-instruction}) e devolu{\c c}{\~a}o r{\'a}pida de feedback para m{\'u}ltiplos estudantes.
 \end{itemize}
 
 \subsection{Outros Modelos Gratuitos no Cat{\'a}logo}
 
-Al{\'e}m dos perfis acima, o cat{\'a}logo gratuito do OpenCode registrava, no momento desta revis{\~a}o, mais cinco modelos de acesso livre, ainda sem perfil pedag{\'o}gico consolidado: \path{opencode/ling-3.1-flash-free}, \path{opencode/longcat-2.5-preview-free}, \path{opencode/step-5-preview-free}, \path{opencode/exo-free} e \path{opencode/space-bunny-free}. Alguns s{\~a}o modelos de pr{\'e}-visualiza{\c c}{\~a}o, cujo comportamento e limites podem mudar sem aviso. S{\~a}o op{\c c}{\~o}es v{\'a}lidas para experimenta{\c c}{\~a}o, mas valide cada uma no seu caso de uso antes de adot{\'a}-la em uma atividade avaliativa; e confirme o identificador vigente com \texttt{/models}.
+Al{\'e}m dos perfis acima, o cat{\'a}logo gratuito do OpenCode registrava, no momento desta revis{\~a}o, outros modelos de acesso livre, ainda sem perfil pedag{\'o}gico consolidado neste manual: \path{opencode/deepseek-v4.1-flash-free}, \path{opencode/glm-5.3-flash-free}, \path{opencode/nemotron-3.5-super-vl-free} (variante da fam{\'i}lia Nemotron, cujo sufixo \emph{VL} sugere suporte a imagens), \path{opencode/inkling-2-small-free}, \path{opencode/flint-40b-free}, \path{opencode/iceman-free}, \path{opencode/beam-free} e \path{opencode/crouton-alpha-free}. Os nomes com \emph{alpha} ou de origem pouco documentada devem ser tratados como pr{\'e}-visualiza{\c c}{\~a}o, cujo comportamento e limites podem mudar sem aviso. S{\~a}o op{\c c}{\~o}es v{\'a}lidas para experimenta{\c c}{\~a}o, mas valide cada uma no seu caso de uso antes de adot{\'a}-la em uma atividade avaliativa; e confirme o identificador vigente com \texttt{/models}.
 
 \section{Matriz de Decis{\~a}o Docente: Qual Modelo Escolher?}
 
@@ -92,20 +65,14 @@ A Tabela~\ref{tab:modelos-matriz} resume a recomenda{\c c}{\~a}o de uso de cada 
     \toprule
     \textbf{Tarefa Pedag{\'o}gica} & \textbf{Modelo Recomendado} & \textbf{Identificador no OpenCode} \\
     \midrule
-    C{\'a}lculo de Notas e Pesos & Ling 3.0 Flash Fin Free & \path{opencode/ling-3.0-flash-fin-free} \\
-    \addlinespace
-    Reda{\c c}{\~a}o de Aulas e Exerc{\'i}cios & Mimo V2.6 Flash Free & \path{opencode/mimo-v2.6-flash-free} \\
-    \addlinespace
-    Rubricas e Formata{\c c}{\~a}o \LaTeX{} & Muse Spark 1.3 Free & \path{opencode/muse-spark-1.3-contributor-free} \\
-    \addlinespace
-    Demonstra{\c c}{\~o}es e Racioc{\'i}nio T{\'e}cnico & Nemotron 3 Ultra Free & \path{opencode/nemotron-3-ultra-free} \\
+    Reda{\c c}{\~a}o de Aulas, Exerc{\'i}cios e Rubricas & Mimo V2.6 Flash Free & \path{opencode/mimo-v2.6-flash-free} \\
     \addlinespace
     Sess{\~o}es em Sala e Feedback R{\'a}pido & Nemotron 3.5 Lightning Free & \path{opencode/nemotron-3.5-lightning-free} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-O cat{\'a}logo n{\~a}o oferece, hoje, um especialista dedicado {\`a} leitura de documentos muito longos (o perfil que antes era coberto por modelos entretanto descontinuados): para analisar PPCs extensos, Ementas e editais, teste os modelos dispon{\'i}veis no momento e valide o resultado, dividindo o documento em partes se necess{\'a}rio.
+Para tarefas quantitativas (c{\'a}lculo de notas e pesos), demonstra{\c c}{\~o}es t{\'e}cnicas e leitura de documentos muito longos (PPCs, Ementas e editais), o cat{\'a}logo gratuito atual n{\~a}o traz um especialista com perfil consolidado: teste os modelos listados na subse{\c c}{\~a}o anterior, divida o documento em partes se necess{\'a}rio e confira todo resultado num{\'e}rico.
 
 \section{Al{\'e}m do Tier Gratuito: Outras Rotas de Acesso sem Custo}
 
@@ -129,7 +96,7 @@ Voc{\^e} pode selecionar ou alternar o modelo em uso de tr{\^e}s formas simples:
   \item \textbf{Na Interface Interativa de Terminal (TUI)}: Digitando \texttt{/models} (ou pressionando a combina{\c c}{\~a}o \texttt{Ctrl+X M}) e selecionando o modelo na lista -- o caminho mais simples para o dia a dia;
   \item \textbf{Ao Iniciar em Modo N{\~a}o Interativo}: Informando o identificador pela flag \texttt{-m} do subcomando \texttt{run}:
   \begin{lstlisting}[language=bash]
-  opencode run -m opencode/nemotron-3-ultra-free "resuma esta ementa"
+  opencode run -m opencode/mimo-v2.6-flash-free "resuma esta ementa"
   \end{lstlisting}
   \item \textbf{Na Interface Web}: Iniciando o servidor com \texttt{opencode serve} e escolhendo o modelo no seletor da janela do navegador (ver Cap{\'i}tulo~\ref{cap:desktop}).
 \end{enumerate}
