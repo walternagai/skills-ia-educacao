@@ -1,0 +1,206 @@
+schema_version: 1
+task: revisao-skills-e-documentacao
+status: approved
+domain: docs
+done: 'Diagnóstico objetivo das 62 skills (skills/*/SKILL.md) e da documentação raiz
+  (README.md, CLAUDE.md, AGENTS.md, CONTRIBUTING.md, agents/) concluído com evidências
+  verificáveis (arquivos, linhas e métricas reais), unknowns resolvidos em .kata/revisao-skills-e-documentacao.yaml
+  (status: think-complete) e plano priorizado em lotes (P0/P1/P2) entregue para aprovação
+  — sem editar nenhum arquivo do repositório antes do aval (verificado via git status
+  e ./audit.sh --quiet).'
+kata_version: 0.18.0
+fit:
+  trivial: false
+  route: code-loop
+  reason: Iniciada como plan-first para diagnosticar as 62 skills e docs raiz; após
+    entrega do plano priorizado (P0/P1/P2), usuário aprovou a execução dos Lotes P0
+    + P1 e inclusão de NOVA-STATE.md no .gitignore, avançando para code-loop completo.
+  answered: true
+  skipped: false
+think:
+  problem: Auditar a qualidade e consistência das 62 skills (skills/*/SKILL.md) e
+    da documentação raiz (README.md, CLAUDE.md, AGENTS.md, CONTRIBUTING.md, agents/),
+    identificando gaps de conteúdo, desalinhamentos/drifts documentais e oportunidades
+    concretas de melhoria, para entregar um plano priorizado antes de editar.
+  assumptions:
+  - O manual/ em LaTeX fica fora do escopo de revisão editorial nesta task (apenas
+    mantemos os gates de compilação e cobertura 100% íntegros)
+  - 'A estrutura canônica das skills (frontmatter com model: any, 8 seções fixas,
+    nomes canônicos AIAS, slugs ia-educacao-* + aias-consultant) será preservada sem
+    renomear slugs nem alterar categorias'
+  - O NOVA-STATE.md na raiz é artefato de sessão externa e qualquer remoção/arquivamento
+    só entrará no plano mediante aprovação explícita
+  - As melhorias nas skills serão priorizadas por impacto (skills mais rasas/curtas,
+    workflows/exemplos pouco acionáveis, desalinhamentos com agents/) em vez de reescrita
+    massiva das 62
+  - Os três gates de .kata/config.yaml (./audit.sh --quiet, compilação do manual/
+    e cobertura 100%) e a sincronia agents/ ↔ .opencode/agents/ permanecem obrigatórios
+  alternatives:
+  - 'alt A: reescrever/revisar todas as 62 skills e toda a documentação em uma única
+    passada — descartado: diff massivo, risco de regressão em skills maduras e difícil
+    revisão cirúrgica'
+  - 'alt B: revisar apenas a documentação raiz e não tocar nas skills porque ./audit.sh
+    passa — descartado: audit.sh valida estrutura, não profundidade pedagógica, clareza
+    de workflows ou qualidade de exemplos'
+  - 'alt C: diagnóstico sistemático em duas frentes (docs raiz + agents/ e auditoria
+    das 62 skills por critérios objetivos) para gerar plano priorizado em lotes (P0
+    drifts/erros → P1 skills com maior lacuna → P2 refinamentos) — escolhido: combina
+    cobertura completa na análise com execução cirúrgica após aprovação'
+  unknowns: |
+    RESOLVIDO via investigação:
+    1. Drifts objetivos na documentação raiz e agentes:
+       - README.md:7 e :81 citam "82 páginas" para manual/main.pdf, mas pdfinfo mostra 80 páginas; linha 9 tem "(formatado/OpenCode, ...)"; linha 40 cita `./install-skills.sh --dry-run` sem destino (executado: só imprime usage, exige `--all --dry-run`); linha 56 tem "add --fix".
+       - AGENTS.md:51 também cita `./install-skills.sh --dry-run` sem destino (correto: `./install-skills.sh --all --dry-run`).
+       - CLAUDE.md:9 diz "Não há código-fonte, testes ou build system"; linhas 45-51 só citam `npx skills add` (omitem `./install-skills.sh` e `*.bat`); linhas 58-77 omitem `./audit.sh`; omite `manual/` (gate coverage 100%), `.kata/config.yaml` e sincronia `agents/` ↔ `.opencode/agents/`.
+       - CONTRIBUTING.md:72 só cita `npx skills add`; checklist omite atualização de `README.md`, catalogação em `manual/*.tex` (gate coverage 100%) e sincronia `agents/` ↔ `.opencode/agents/`.
+       - agents/artesao-de-skills.md (e .opencode/agents/artesao-de-skills.md): linha 20 cita `aias-consultant (v3.0)` mas atual é v3.8; linha 69 cita "4 comandos de auditoria do AGENTS.md" em vez de `./audit.sh`.
+    2. Auditoria das 62 skills:
+       - Integridade: `./audit.sh --quiet` passa (exit 0); descrições entre 449-582 chars; todas têm ≥7 referências ABNT.
+       - Assimetria de maturidade: 30 skills (Geração 1) têm 63-76 linhas e apenas 2-4 linhas de Exemplos; 7 delas estão entre os 13 maiores hubs do grafo (`ia-educacao-avaliacao` 22 refs/67L, `pensamento-critico` 11 refs/68L, `vieses` 8 refs/68L, `planejamento-didatico` 8 refs/69L, `integridade-academica` 8 refs/76L, `impacto-algoritmico` 8 refs/64L, `fundamentos` 8 refs/70L).
+       - Micro-desalinhamentos observados: `ia-educacao-avaliacao:20` abrevia os nomes AIAS; `ia-educacao-impacto-algoritmico:24` menciona marcas comerciais (ChatGPT, Copilot, Gemini).
+    3. NOVA-STATE.md está versionado no git (`git ls-files` = True, não ignorado pelo `.gitignore`), contendo template cold-start em coreano de 2026-11-09.
+    4. Demais 5 agentes em `agents/` sem referências quebradas ou drifts de versão/comando.
+  answered: true
+  skipped: false
+simplify:
+  minimum_code: true
+  no_single_use_abstractions: true
+  no_speculative_config: true
+  notes: Execução restrita aos Lotes P0 (5 docs raiz + 1 agente espelhado + .gitignore/NOVA-STATE.md)
+    e P1 (7 hubs prioritários mais referenciados e enxutos) + CHANGELOG.md. As 23
+    skills restantes da Geração 1 ficaram separadas como Lote P2 para evitar diff
+    massivo.
+  answered: true
+  skipped: false
+intent:
+  code_does: README.md citava 82 páginas (PDF atual tem 80) e --dry-run sem destino;
+    AGENTS.md citava --dry-run sem destino; CLAUDE.md e CONTRIBUTING.md omitiam ./audit.sh,
+    install-skills.{sh,bat}, manual/ (gate coverage 100%), .kata/config.yaml e sincronia
+    de agentes; artesao-de-skills.md citava aias-consultant v3.0 (atual v3.8) e '4
+    comandos de auditoria'; NOVA-STATE.md estava rastreado no git; 7 hubs prioritários
+    tinham 64-76 linhas com Workflows/Formatos/Exemplos enxutos, nomes AIAS abreviados
+    (avaliacao, integridade-academica) e marcas comerciais (impacto-algoritmico).
+  check_expects: .kata/config.yaml exige lint (./audit.sh --quiet), test (compilação
+    do manual LaTeX em cópia temporária) e coverage 100% das 62 skills em manual/*.tex.
+  spec_says: 'Autoridade do domínio docs (usuário > fonte técnica real > convenções
+    > doc antiga): usuário aprovou Lotes P0 + P1 e ''deixe NOVA-STATE.md no .gitignore'';
+    docs devem refletir exatamente install-skills.sh, audit.sh, manual/main.pdf e
+    .kata/config.yaml; skills editadas exigem incremento minor de version e entrada
+    em CHANGELOG.md.'
+  all_agree: false
+  conflict_resolution: 'Docs antigas e agente artesao-de-skills divergiam da fonte
+    técnica real (drift numérico e stale_procedure). Resolvido pela ordem de autoridade
+    (usuário > fonte técnica real): documentação raiz e agente atualizados para refletir
+    a implementação vigente, NOVA-STATE.md removido do índice git e adicionado ao
+    .gitignore, e 7 hubs enriquecidos preservando 100% a estrutura canônica.'
+  answered: true
+  skipped: false
+surgical:
+  files:
+  - path: .gitignore
+    necessary: true
+  - path: NOVA-STATE.md
+    necessary: true
+  - path: README.md
+    necessary: true
+  - path: AGENTS.md
+    necessary: true
+  - path: CLAUDE.md
+    necessary: true
+  - path: CONTRIBUTING.md
+    necessary: true
+  - path: agents/artesao-de-skills.md
+    necessary: true
+  - path: .opencode/agents/artesao-de-skills.md
+    necessary: true
+  - path: skills/ia-educacao-avaliacao/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-pensamento-critico/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-vieses/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-planejamento-didatico/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-integridade-academica/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-impacto-algoritmico/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-fundamentos/SKILL.md
+    necessary: true
+  - path: CHANGELOG.md
+    necessary: true
+  removed_imports_clean: true
+  answered: true
+  skipped: false
+verify:
+  ruff_clean: true
+  tests_pass: true
+  coverage_pct: 100.0
+  coverage_pass: true
+  success_criteria_met: true
+  attempts: 0
+  hand_back: false
+  gate_used: 100.0
+  commands:
+    lint: ./audit.sh --quiet
+    test: 'bash -c t=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh
+      > /dev/null 2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA
+      na compilacao do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm
+      -rf "$t"'
+    coverage: bash -c tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do
+      grep -rqF -- "$(basename "$d")" manual/*.tex && cov=$((cov+1)); done; printf
+      "TOTAL %d %d %d%%\n" "$tot" "$((tot-cov))" "$((cov*100/tot))"
+  command_argv:
+    lint:
+    - ./audit.sh
+    - --quiet
+    test:
+    - bash
+    - -c
+    - 't=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh > /dev/null
+      2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA na compilacao
+      do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm -rf "$t"'
+    coverage:
+    - bash
+    - -c
+    - tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do grep -rqF -- "$(basename
+      "$d")" manual/*.tex && cov=$((cov+1)); done; printf "TOTAL %d %d %d%%\n" "$tot"
+      "$((tot-cov))" "$((cov*100/tot))"
+  started_at: '2026-12-10T13:03:04+00:00'
+  ran_at: '2026-12-10T13:03:12+00:00'
+  coverage_pattern_used: ^TOTAL[^\S\n]+(?:[^\n]*[ \t])?([+-]?\d+(?:\.\d+)?)%[ \t]*\r?$
+auth:
+  action_taken: true
+  authorized: true
+  action: Remover NOVA-STATE.md do controle de versão (git rm --cached) e adicioná-lo
+    ao .gitignore
+  quote: Prossiga com a alternativa 1 - Execute P0 + P1 e deixe `NOVA-STATE.md` no
+    .gitignore
+pending:
+  action: Executar Lote P2 (enriquecimento das 23 skills enxutas restantes da Geração
+    1) e commitar + rodar kata --stamp revisao-skills-e-documentacao após o commit
+  documented: true
+twins:
+  searched: true
+  pattern: install-skills\.sh --dry-run|82 páginas|ver skill [^i`]|(ChatGPT|Copilot|Gemini)
+    fora de Referências
+  result: 0 ocorrências de --dry-run sem destino; 0 de 'ver skill' sem prefixo; 4
+    de '82 páginas' apenas em entradas históricas antigas do CHANGELOG.md; 6 ocorrências
+    parentéticas de marcas comerciais em 6 skills fora do escopo P0+P1 (aias-consultant,
+    avaliacao-oral, dua, feedback, pesquisa, planejamento-reverso)
+  defect_fixed: true
+  matches_count: 6
+  files_count: 6
+  fix_applied: false
+preflight:
+  skills_missing: []
+artifact:
+  intent_owed: true
+  intent_present: true
+  auth_owed: true
+  auth_present: true
+  pending_owed: true
+  pending_present: true
+  twins_owed: true
+  twins_present: true
+base_commit: 30608a444416b20b090c87bfc8c7c0934b034fb8

@@ -6,11 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Este repositório é um **acervo documental e de skills** para orientar a integração responsável de Inteligência Artificial na Educação, alinhado ao Referencial do MEC (2026).
 
-Não há código-fonte, testes ou build system. O conteúdo é composto por:
+Não há aplicação de software, mas há verificação automatizada e compilação documental:
 
-- **PDFs normativos** — Referencial MEC para IA na Educação, artigos acadêmicos sobre AIAS
+- **Manual AvalIA** (`manual/`) — manual em LaTeX (`main.tex`, capítulos `capN-*.tex`, `referencias.bib` e PDF compilado `manual/main.pdf`, build via `make -C manual` ou `manual/compilar.sh`)
 - **Skills** (`skills/*/SKILL.md`) — skills temáticas em formato YAML+Markdown para uso em CLIs de IA (a contagem cresce; confira com `ls skills | wc -l`, não confie em números fixos neste documento)
-- **Agentes** (`agents/*.md`) — agentes especializados que compõem fluxos a partir de múltiplas skills (ex: `construtor-de-avaliacoes.md`, `planejador-pedagogico.md`, `artesao-de-skills.md`)
+- **Agentes** (`agents/*.md` e cópia sincronizada em `.opencode/agents/*.md`) — 6 subagentes especializados para OpenCode que compõem fluxos a partir de múltiplas skills (ex.: `construtor-de-avaliacoes.md`, `planejador-pedagogico.md`, `artesao-de-skills.md`)
+- **Auditoria e gates** (`audit.sh` e `.kata/config.yaml`) — `./audit.sh` valida integridade do acervo; `.kata/config.yaml` define os gates reais do ciclo kata (`lint`, `test` do manual e `coverage: 100%` de skills catalogadas em `manual/*.tex`)
+- **Scripts de instalação e diagnóstico** (`install-skills.sh`, `uninstall-skills.sh`, `doctor-skills.sh`, `info-skills.sh` e equivalentes Windows `*.bat`)
+- **PDFs normativos** (`raw-pdfs/`, no `.gitignore`) — Referencial MEC para IA na Educação, artigos acadêmicos sobre AIAS
 
 ## Arquitetura dos documentos
 
@@ -38,43 +41,47 @@ Cada skill tem frontmatter YAML (`name`, `category`, `model`, `version`, `descri
 
 A tabela de categorias acima pode ficar desatualizada conforme skills são adicionadas — para a contagem real, use os comandos de auditoria abaixo.
 
-## Uso das skills no Claude Code
+## Uso das skills no Claude Code e em outros CLIs
 
-As skills deste repositório são **skills locais** do Claude Code. Para instalá-las no ambiente de um usuário:
+As skills deste repositório são multiplataforma e podem ser instaladas pelos scripts oficiais (Linux/macOS `*.sh` ou Windows `*.bat`):
 
 ```bash
-# Instalar uma skill específica (a partir do diretório raiz)
-npx skills add ./skills/ia-educacao-avaliacao
+# Instalar no Claude Code (ou use --all para todos os CLIs suportados)
+./install-skills.sh --claude
 
-# Instalar todas as skills de uma vez
-for d in skills/*/; do npx skills add "./$d"; done
+# Simular sem copiar (sempre informe um destino)
+./install-skills.sh --all --dry-run
+
+# Verificar pré-requisitos e estado da instalação
+./doctor-skills.sh --all
+./info-skills.sh
 ```
 
-Para listar as skills instaladas: `/skills` dentro do Claude Code.  
-Cada skill é invocada pelo usuário com `/ia-educacao-<sufixo>` (ex: `/ia-educacao-avaliacao`), com uma exceção: a skill `aias-consultant` é invocada como `/aias-consultant` (sem o prefixo `ia-educacao-`). Ela pertence à categoria `ferramentas-praticas` mas não aparece na tabela acima por ser a única do repositório fora do padrão de nomenclatura.
+Alternativamente, no Claude Code também é possível instalar uma skill avulsa com `npx skills add ./skills/<slug>`. Para listar as skills instaladas: `/skills` dentro do Claude Code.  
+Cada skill é invocada pelo usuário com `/ia-educacao-<sufixo>` (ex: `/ia-educacao-avaliacao`), com uma exceção: a skill `aias-consultant` é invocada como `/aias-consultant` (sem o prefixo `ia-educacao-`). Ela pertence à categoria `ferramentas-praticas` mas aparece destacada por ser a única do repositório fora do padrão de nomenclatura.
 
 O campo `name` no frontmatter da skill é o identificador canônico — é esse valor que deve ser usado em `Dependências` de outras skills.
 
 ## Verificação de integridade
 
-Comandos úteis para auditar o repositório:
+Rode `./audit.sh` após qualquer mudança em skills, agentes ou `README.md` (cobre frontmatter, 8 seções na ordem canônica, `model: any`, dependências internas, órfãs, quebradas, nomes canônicos AIAS, cobertura AIAS, `README.md` completo e sincronia `agents/` ↔ `.opencode/agents/`):
 
 ```bash
-# Distribuição real de categorias (deve bater com a tabela acima)
+./audit.sh          # relatório completo
+./audit.sh --quiet  # apenas falhas e exit code 0/1
+```
+
+Comandos complementares (não cobertos diretamente pelo `audit.sh`):
+
+```bash
+# Distribuição real de categorias
 grep -r "^category:" skills/*/SKILL.md | sed 's|.*category: ||' | sort | uniq -c | sort -rn
 
 # Skills mais referenciadas (hubs do grafo)
 awk '/^## Dependências/{flag=1; next} /^## /{flag=0} flag' skills/*/SKILL.md | grep "^\- \`" | grep -oP "(?<=\`)[^\`]+(?=\`)" | sort | uniq -c | sort -rn | head -15
-
-# Skills sem nenhuma referência inbound (órfãs — devem ser zero)
-REFERENCED=$(awk '/^## Dependências/{flag=1; next} /^## /{flag=0} flag' skills/*/SKILL.md | grep "^\- \`" | grep -oP "(?<=\`)[^\`]+(?=\`)" | sort -u)
-for d in skills/*/; do skill=$(basename "$d"); echo "$REFERENCED" | grep -qx "$skill" || echo "ÓRFÃ: $skill"; done
-
-# Dependências quebradas (slugs que não existem no diretório)
-awk '/^## Dependências/{flag=1; next} /^## /{flag=0} flag' skills/*/SKILL.md | grep "^\- \`" | grep -oP "(?<=\`)[^\`]+(?=\`)" | sort -u | while read slug; do
-  [ -d "skills/$slug" ] || echo "QUEBRADA: $slug"
-done
 ```
+
+Consulte `.kata/config.yaml` para os três gates completos de verificação (`lint`, compilação do `manual/` e cobertura 100% das skills em `manual/*.tex`).
 
 ## A Escala AIAS e seus 5 níveis
 
@@ -102,5 +109,7 @@ Qualquer referência a esses níveis no repositório usa exatamente esses nomes 
 - O campo `name` (slug) das skills deve estar em **Português do Brasil**, ser curto e significativo (ex: `ia-educacao-rascunho`, não `ia-educacao-chain-of-draft`); a descrição no frontmatter e todo o conteúdo interno da skill também devem estar em **Português do Brasil**
 - Ao editar uma skill existente, incremente o campo `version` no frontmatter (ex: `1.2` → `1.3`)
 - O diretório `raw-pdfs/` está no `.gitignore` — os PDFs normativos não são versionados e precisam ser obtidos diretamente das fontes institucionais
+- Ao editar um subagente em `agents/`, espelhe a alteração em `.opencode/agents/` (`audit.sh` exige identidade entre ambos)
+- Ao adicionar uma nova skill, catalogá-la no `README.md` e em `manual/*.tex` (gate `coverage: 100%` em `.kata/config.yaml`)
 - `CHANGELOG.md` (formato Keep a Changelog) deve ser atualizado a cada mudança relevante em skills, agentes ou estrutura do repositório
 - Ao criar uma skill nova, siga o template e o checklist de `CONTRIBUTING.md`

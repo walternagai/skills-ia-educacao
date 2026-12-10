@@ -2,7 +2,7 @@
 name: ia-educacao-avaliacao
 category: ferramentas-praticas
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em redesenhar instrumentos e processos de avaliação educacional considerando a presença da IA generativa. Use quando educadores precisarem repensar provas, trabalhos e atividades para garantir que avaliem competências genuinamente humanas — análise, síntese, criatividade, pensamento crítico. Acione para: "avaliação com IA", "redesenho de provas na era da IA", "avaliação formativa e IA", "rubricas para atividades com IA", "como avaliar quando os alunos usam IA", "instrumentos avaliativos e IA generativa".
 ---
@@ -17,7 +17,7 @@ description: >
 
 ## Quando usar
 - Reformulação de instrumentos avaliativos tradicionais (provas, trabalhos, redações)
-- **Definição do nível de uso de IA em avaliações (escala AIAS)** — usar o framework de 5 níveis (Sem IA / Planejamento Assistido / Colaboração / IA Integral / Exploração) como ferramenta de decisão prévia ao redesenho de qualquer atividade avaliativa
+- **Definição do nível de uso de IA em avaliações (escala AIAS)** — usar o framework de 5 níveis (**1 — Sem IA**, **2 — Planejamento Assistido por IA**, **3 — Colaboração com IA**, **4 — IA Integral**, **5 — Exploração de IA**) como ferramenta de decisão prévia ao redesenho de qualquer atividade avaliativa
 - A escala é **não hierárquica** (nenhum nível é superior) e **cumulativa** (níveis superiores permitem usos dos níveis inferiores, salvo indicação contrária); o nível é definido pelos objetivos de aprendizagem, não pela conveniência
 - A escolha deve ser declarada explicitamente no plano de ensino e no enunciado da atividade antes de sua realização — em conformidade com o Referencial MEC (2026) e as normas institucionais de graduação vigentes
 - Criação de avaliações que valorizem processo sobre produto
@@ -26,24 +26,37 @@ description: >
 - Planejamento de avaliações autênticas e contextualizadas
 
 ## Workflow
-1. **Analisar riscos** da avaliação tradicional frente à IA generativa: provas factuais podem ser respondidas por IA, redações podem ser geradas automaticamente, trabalhos de pesquisa podem ser terceirizados
-2. **Aplicar escala AIAS ao redesenho**: (1) identificar o nível AIAS adequado aos objetivos de aprendizagem da atividade; (2) redesenhar a mecânica da avaliação para aquele nível — o mesmo conteúdo exige mecânicas diferentes em Nível 1 (prova presencial sem IA) vs. Nível 3 (trabalho com uso declarado de IA e reflexão sobre o processo); (3) comunicar ao estudante o nível e as expectativas antes da atividade, eliminando ambiguidades sobre o que é permitido
-3. **Redirecionar foco** do produto final para o processo de construção do conhecimento: avaliar rascunhos, versões intermediárias, reflexões sobre o percurso, diários de bordo
-4. **Propor formatos alternativos**: avaliação oral, apresentações, projetos práticos, portfólios reflexivos, debates, simulações, estudos de caso, resolução de problemas abertos
-5. **Integrar IA como objeto de avaliação**: qualidade das perguntas formuladas à IA, análise crítica dos resultados obtidos, identificação de vieses e limitações, capacidade de refinar e contextualizar
-6. **Desenvolver rubricas** que valorizem metacognição, autorregulação, reflexão crítica, originalidade e profundidade de análise — com descritores claros para cada nível de desempenho
-7. **Fornecer exemplos** de atividades avaliativas adaptadas para diferentes níveis de ensino: Educação Básica, Ensino Médio, Educação Superior
+1. **Diagnosticar vulnerabilidades da avaliação atual** frente à IA generativa: testar se o enunciado pode ser resolvido por cópia direta em LLM (perguntas factuais fechadas, resumos genéricos, redações sem contexto local ou sem evidência de processo) e identificar quais objetivos de aprendizagem (Bloom) estão realmente sendo medidos
+2. **Definir o nível AIAS adequado ao objetivo de aprendizagem**:
+   - Escolher entre os 5 níveis canônicos (**1 — Sem IA** a **5 — Exploração de IA**) segundo o que o estudante precisa demonstrar de forma autônoma
+   - Adequar a mecânica avaliativa ao nível escolhido — o mesmo conteúdo exige instrumentos diferentes em **Nível 1 (Sem IA)** (ex.: prova presencial ou arguição oral sem consulta) versus **Nível 3 (Colaboração com IA)** (ex.: trabalho com uso declarado, histórico de revisão e defesa crítica)
+   - Declarar o nível permitido e as regras de registro explicitamente no plano de ensino e no enunciado antes do início da atividade
+3. **Redirecionar o foco do produto final para o processo cognitivo**: exigir artefatos intermediários verificáveis (rascunhos comentados, versões datadas, diário de bordo, registro de decisões e justificativa das modificações feitas sobre eventuais saídas de IA)
+4. **Selecionar formatos avaliativos autênticos e de alta ordem**: combinar ou substituir provas tradicionais por avaliação oral/arguição, projetos com contexto local/real, portfólios reflexivos, debates estruturados, simulações, estudos de caso ou resolução de problemas mal-estruturados
+5. **Integrar a IA como objeto de avaliação (Níveis 3–5)**: avaliar a qualidade das perguntas formuladas, a verificação factual das respostas, a identificação de vieses/omissões e a capacidade de refinar e contextualizar o material à luz da disciplina
+6. **Construir rubricas analíticas alinhadas**: explicitar critérios para domínio conceitual, pensamento crítico, metacognição/autorregulação, originalidade e conformidade com o nível AIAS declarado, com descritores observáveis por nível de desempenho
+7. **Validar equidade, carga docente e clareza do enunciado**: verificar se todos os estudantes têm acesso equivalente às ferramentas permitidas (ou alternativa equitativa), se o tempo de correção é viável para o tamanho da turma e se o enunciado elimina ambiguidades
 
 ## Formato de Saída
-- Template de rubrica analítica para avaliação de atividades com IA
-- Banco de formatos avaliativos alternativos (10+ opções com descrição)
-- Guia de adaptação de avaliações existentes para a era da IA
-- Exemplos de atividades avaliativas por nível de ensino e disciplina
-- Checklist de verificação: "Esta avaliação é resistente à IA?"
+- **Quadro de redesenho avaliativo**: Avaliação original × Vulnerabilidade à IA × Nível AIAS escolhido × Nova mecânica avaliativa × Evidência de processo exigida
+- **Enunciado revisado com bloco de declaração AIAS**: nível permitido, usos autorizados, usos vedados e formato de registro/declaração pelo estudante
+- **Template de rubrica analítica**: critérios (domínio conceitual, processo/metacognição, análise crítica, comunicação) × 4 níveis de desempenho com descritores observáveis
+- **Banco de formatos alternativos**: opções mapeadas por nível de ensino, tamanho de turma e nível AIAS
+- **Checklist de resistência pedagógica**: 6 perguntas rápidas para verificar se a avaliação mede aprendizagem genuína antes de aplicá-la
 
 ## Exemplos
-- **Cenário 1 (Ensino Médio)**: Em vez de redação tradicional, propor: (a) aluno gera texto com IA; (b) analisa criticamente o resultado, identificando 3 imprecisões ou vieses; (c) reescreve o texto com sua própria voz autoral; (d) reflete sobre o processo em relatório metacognitivo.
-- **Cenário 2 (Ensino Superior)**: Em vez de trabalho de conclusão tradicional, avaliar: apresentação oral com arguição, portfólio de processo com versões intermediárias, relatório de curadoria de fontes, defesa pública.
+- **Cenário 1 — Redação dissertativa no Ensino Médio (redesenho para Nível 3 — Colaboração com IA)**:
+  - *Antes*: redação entregue em casa sobre mobilidade urbana (alta vulnerabilidade a geração integral).
+  - *Depois*: (a) estudante gera um texto-base com IA e anexa o prompt utilizado; (b) identifica e corrige 3 imprecisões factuais, generalizações ou vieses em relação à realidade do seu município; (c) reescreve o texto com autoria própria e fontes locais; (d) entrega nota reflexiva de 1 parágrafo explicando o que descartou e por quê.
+  - *Evidência avaliada*: qualidade da crítica, fundamentação local e autoria na reescrita (rubrica 40% análise crítica, 40% argumentação autoral, 20% metacognição).
+- **Cenário 2 — Trabalho de disciplina em Engenharia/STHEM (redesenho para Nível 4 — IA Integral)**:
+  - *Antes*: relatório técnico padrão resolvendo problema clássico de livro-texto.
+  - *Depois*: problema aberto baseado em dados reais de laboratório ou comunidade; estudante pode usar IA para explorar alternativas de projeto e gerar código/cálculos auxiliares, mas entrega memorial de validação (teste de sensibilidade, verificação manual de premissas) e passa por arguição oral de 5 minutos sobre as decisões técnicas.
+  - *Evidência avaliada*: justificativa das escolhas de engenharia, detecção de erros da IA e domínio demonstrado na arguição.
+- **Cenário 3 — Ensaio crítico em Humanidades / Ensino Superior (redesenho para Nível 1 — Sem IA ou Nível 2 — Planejamento Assistido por IA)**:
+  - *Antes*: resenha domiciliar de obra teórica.
+  - *Depois*: estudante usa IA apenas no **Nível 2 (Planejamento Assistido por IA)** para estruturar mapa de argumentos e levantar contra-argumentos (registrados em anexo), mas redige a síntese analítica presencialmente em aula sem IA, articulando citações diretas da obra lida.
+  - *Evidência avaliada*: leitura efetiva do texto-fonte, coerência argumentativa sob condição controlada e clareza na distinção entre planejamento e redação.
 
 ## Limitações
 - Não elimina completamente o risco de uso indevido de IA — reduz, mas não extingue

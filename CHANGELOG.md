@@ -5,6 +5,29 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.33] — 2026-12-10
+
+### Alterado
+- **Documentação raiz e subagente sincronizados (Lote P0):**
+  - `README.md`: corrigida contagem de páginas de `manual/main.pdf` (`82` → `80` páginas), comando de simulação (`./install-skills.sh --all --dry-run`), concordância na descrição dos subagentes (`formato OpenCode`) e tradução (`adicione --fix`).
+  - `AGENTS.md`: corrigido exemplo de simulação para `./install-skills.sh --all --dry-run`.
+  - `CLAUDE.md`: atualizado para documentar `./audit.sh`, `install-skills.{sh,bat}`, `manual/` (gate `coverage: 100%`), `.kata/config.yaml` e sincronia obrigatória `agents/` ↔ `.opencode/agents/`.
+  - `CONTRIBUTING.md`: checklist ampliado com `README.md`, `manual/*.tex`, sincronia de subagentes, `./audit.sh` e `./install-skills.sh`.
+  - `agents/artesao-de-skills.md` e `.opencode/agents/artesao-de-skills.md`: removida versão fixa obsoleta (`v3.0`) de `aias-consultant` e atualizada a auditoria para `./audit.sh` + gate de cobertura no manual.
+- **Enriquecimento dos 7 hubs prioritários de skills (Lote P1):**
+  - `ia-educacao-avaliacao` (`1.11` → `1.12`): nomes canônicos completos da Escala AIAS em *Quando usar*, *Workflow* estruturado, *Formato de Saída* acionável e 3 cenários concretos (Ensino Médio, STHEM e Humanidades).
+  - `ia-educacao-pensamento-critico` (`1.10` → `1.11`): protocolo de leitura lateral em 5 passos, checkpoints metacognitivos, estrutura de ficha/rubrica e 3º cenário de Ensino Superior.
+  - `ia-educacao-vieses` (`1.11` → `1.12`): protocolo de testes contrafactuais por subgrupo, matriz de auditoria estruturada, cenários aprofundados e slug canônico `ia-educacao-transparencia-explicabilidade` em *Limitações*.
+  - `ia-educacao-planejamento-didatico` (`1.9` → `1.10`): prompt em 4 blocos, integração explícita da tabela AIAS no plano de ensino, checklist de curadoria em 5 pontos e 3 cenários detalhados.
+  - `ia-educacao-integridade-academica` (`1.10` → `1.11`): nomes canônicos completos da Escala AIAS em *Quando usar*, modelo detalhado da seção *"Uso de Inteligência Artificial Generativa"* e encaminhamentos concretos nos 4 cenários.
+  - `ia-educacao-impacto-algoritmico` (`1.9` → `1.10`): removida menção a marcas comerciais (*Quando usar*), matriz de probabilidade × severidade no *Workflow* e 3º cenário de AIA para ferramentas generativas em Níveis 3–5 AIAS.
+  - `ia-educacao-fundamentos` (`1.7` → `1.8`): conexão explícita entre limitações estruturais, prática docente e Escala AIAS, quadro comparativo IA preditiva × generativa e 3 cenários aprofundados.
+
+### Removido
+- `NOVA-STATE.md` removido do controle de versão (`git rm --cached`) e adicionado ao `.gitignore`.
+
+---
+
 ## [0.10.32] — 2026-11-09
 
 ### Alterado

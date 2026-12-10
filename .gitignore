@@ -9,3 +9,4 @@ manual/*.fls
 manual/*.fdb_latexmk
 manual/*.synctex.gz
 .nova/
+NOVA-STATE.md

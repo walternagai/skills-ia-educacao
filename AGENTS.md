@@ -48,7 +48,7 @@ Use `./install-skills.sh` / `./uninstall-skills.sh` — **exigem flags** (sem ar
 ```bash
 ./install-skills.sh --all                 # instala em todos os destinos (mesmo sem CLI)
 ./install-skills.sh --claude --opencode   # destinos explícitos
-./install-skills.sh --dry-run             # mostra o que seria feito sem copiar
+./install-skills.sh --all --dry-run       # mostra o que seria feito sem copiar
 ./uninstall-skills.sh --all               # remove de todos os destinos
 ./uninstall-skills.sh --codex --dry-run   # mostra o que seria removido
 ```

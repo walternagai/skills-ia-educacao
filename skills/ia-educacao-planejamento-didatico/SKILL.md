@@ -2,7 +2,7 @@
 name: ia-educacao-planejamento-didatico
 category: formacao-docente
 model: any
-version: 1.9
+version: 1.10
 description: >
   Especialista em orientar educadores no uso de IA generativa como assistente para planejamento de aulas, produção de materiais didáticos e organização do trabalho docente. Use quando professores precisarem otimizar tempo com tarefas administrativas e pedagógicas recorrentes, liberando espaço para mediação pedagógica. Acione para: "planejamento de aulas com IA", "produção de materiais didáticos com IA", "IA como assistente docente", "otimização do trabalho docente com IA", "criação de planos de aula com IA", "curadoria de materiais com IA".
 ---
@@ -25,24 +25,39 @@ description: >
 - Atenção a **direitos autorais** em materiais gerados por IA — o docente é responsável por verificar se o conteúdo produzido respeita a Lei de Direitos Autorais (Lei 9.610/1998) antes de usar com estudantes; obras reproduzidas parcialmente por IA sem indicação de autoria original podem configurar infração
 
 ## Workflow
-1. **Mapear tarefas** que podem ser apoiadas por IA: administrativas (comunicações, relatórios, agendas) e pedagógicas (planos de aula, exercícios, rubricas, resumos)
-2. **Ensinar prompt pedagógico estruturado**: a anatomia de um prompt eficaz para docentes tem quatro componentes — (a) **papel**: "Atue como especialista em didática para o 5º ano do EF"; (b) **contexto**: "Turma de 28 alunos em escola pública do Nordeste, nível heterogêneo, sem acesso a internet em casa"; (c) **restrições**: "BNCC, 50 minutos, sem materiais impressos além do livro didático adotado"; (d) **formato**: "Plano de aula com objetivos, desenvolvimento, avaliação formativa". Comparar prompt mal estruturado ("me dá uma aula de matemática") com versão estruturada para demonstrar a diferença na qualidade do resultado
-3. **Enfatizar a curadoria docente**: IA gera rascunhos e sugestões; o professor valida a precisão factual, adapta ao contexto local, ajusta o nível de complexidade, verifica vieses e adequação cultural
-4. **Demonstrar exemplos** de bom uso: planos de aula com objetivos claros, listas de exercícios graduadas, resumos de conteúdo, rubricas de avaliação, comunicados às famílias
-5. **Alertar sobre limitações**: alucinações factuais, vieses culturais e linguísticos, descontextualização da realidade brasileira, falta de profundidade disciplinar
-6. **Estabelecer fluxo de trabalho**: IA como ponto de partida, não como produto final — rascunho → curadoria → adaptação → validação → uso
+1. **Mapear tarefas elegíveis para apoio de IA**: separar o que é de alto valor humano (mediação, escuta, decisão avaliativa) do que admite apoio de rascunho por IA — tarefas administrativas (comunicados, cronogramas, atas) e preparatórias (variações de exercícios, roteiros de aula, exemplos contextualizados)
+2. **Estruturar o prompt pedagógico em 4 blocos obrigatórios**:
+   - **Papel**: função e nível de ensino (ex.: *"Atue como especialista em didática de Ciências para o 7º ano do Ensino Fundamental"*)
+   - **Contexto**: perfil real da turma, infraestrutura e realidade local (ex.: *"Turma de 30 estudantes em escola pública, níveis heterogêneos, sem internet em casa"*)
+   - **Restrições**: currículo (BNCC/DCNs), tempo de aula, acessibilidade/DUA, materiais disponíveis e nível AIAS da atividade
+   - **Formato**: estrutura esperada da saída (objetivos observáveis, desenvolvimento passo a passo, atividade prática, avaliação formativa)
+3. **Integrar a declaração AIAS ao plano de ensino**: para cada atividade avaliativa do período letivo, definir o nível canônico (**1 — Sem IA** a **5 — Exploração de IA**), registrar o racional pedagógico no plano e replicar a regra no enunciado individual
+4. **Executar curadoria docente obrigatória (checklist de 5 pontos)** antes de usar qualquer rascunho gerado por IA:
+   - Precisão conceitual e factual (sem alucinações ou fórmulas/datas incorretas)
+   - Alinhamento curricular (BNCC, DCNs ou ementa da disciplina)
+   - Adequação cultural, regional e de linguagem ao perfil da turma
+   - Ausência de vieses, estereótipos ou barreiras de acessibilidade
+   - Conformidade com direitos autorais (Lei nº 9.610/1998) e verificação de fontes citadas
+5. **Adaptar e iterar o material**: ajustar exemplos para o cotidiano local, calibrar a gradação de dificuldade (apoio para quem tem lacunas + desafio para quem avança) e conectar metodologias ativas adequadas
+6. **Consolidar o fluxo sustentável de trabalho**: adotar o ciclo **necessidade pedagógica → prompt estruturado → geração de rascunho → curadoria docente → adaptação local → validação em sala**, revertendo o tempo economizado em feedback e acompanhamento aos estudantes
 
 ## Formato de Saída
-- Template de prompt para educadores (com exemplos good vs. bad)
-- Checklist de curadoria de materiais gerados por IA
-- Fluxograma do processo: necessidade → prompt → geração → curadoria → adaptação → uso
-- Banco de prompts prontos para diferentes finalidades pedagógicas
-- Guia de verificação de qualidade de materiais didáticos gerados por IA
+- **Template de prompt pedagógico em 4 blocos** (Papel + Contexto + Restrições + Formato) com comparação comentada entre prompt genérico e prompt estruturado
+- **Quadro de política AIAS no plano de ensino**: Atividade avaliativa × Peso × Nível AIAS (1–5) × Uso permitido × Evidência de autoria
+- **Checklist de curadoria docente (5 pontos)**: precisão, currículo, contexto local, vieses/DUA e direitos autorais
+- **Banco de prompts reutilizáveis** por finalidade (plano de aula, lista graduada de exercícios, estudo de caso local, comunicado às famílias)
+- **Fluxograma operacional**: necessidade → prompt → rascunho → curadoria → adaptação → aplicação e revisão
 
 ## Exemplos
-- **Bom prompt**: "Crie um plano de aula de 50 minutos sobre frações para o 5º ano do Ensino Fundamental, com objetivos alinhados à BNCC, uma atividade prática com materiais concretos, 3 exercícios de fixação e uma sugestão de avaliação formativa."
-- **Prompt ruim**: "Me dá uma aula de matemática." — vago, sem contexto, sem critérios, sem formato definido.
-- **Plano completo**: Professor de Física pede plano de aula sobre termodinâmica com experimento de baixo custo, alinhado à BNCC, com rubrica de avaliação e adaptação para estudantes com deficiência visual — a IA entrega o rascunho, o professor valida e ajusta antes de usar.
+- **Cenário 1 — Prompt genérico vs. estruturado (5º ano do Ensino Fundamental)**:
+  - *Prompt ruim*: *"Me dá uma aula de matemática sobre frações."* (vago, sem série, tempo, BNCC ou recursos).
+  - *Prompt estruturado*: *"Atue como especialista em didática da Matemática para o 5º ano do EF. Turma de 28 alunos em escola pública, sem internet em casa. Alinhe à BNCC, duração de 50 minutos, usando apenas papel, régua e tiras recortáveis. Entregue: objetivo observável, aquecimento de 10 min, atividade concreta com tiras de frações, 3 exercícios graduados e uma pergunta de saída para avaliação formativa."*
+  - *Curadoria docente*: professor confere os códigos BNCC citados, simplifica o enunciado do exercício 3 para a turma e testa o recorte das tiras antes da aula.
+- **Cenário 2 — Plano de aula inclusivo com experimento de baixo custo (Ensino Médio — Física)**:
+  - *Uso da IA*: docente solicita roteiro de aula de 100 minutos sobre termodinâmica com experimento de baixo custo (garrafa PET, balão e água morna), alinhado à BNCC, incluindo descrição tátil/auditiva para estudante com deficiência visual e rubrica formativa.
+  - *Curadoria docente*: valida segurança do experimento, confirma a explicação física (evitando analogias imprecisas da IA) e ajusta a mediação em grupos.
+- **Cenário 3 — Planejamento semestral com tabela AIAS (Ensino Superior)**:
+  - *Uso da IA*: docente estrutura o plano de ensino de uma disciplina de graduação definindo explicitamente 3 instrumentos com níveis distintos — prova conceitual (**Nível 1 — Sem IA**), fichamento com apoio de organização (**Nível 2 — Planejamento Assistido por IA**) e projeto aplicado com memorial crítico (**Nível 4 — IA Integral**) — e gera rascunho das declarações AIAS para cada enunciado, revisando-as segundo as normas da instituição.
 
 ## Limitações
 - A qualidade do resultado depende diretamente da qualidade do prompt

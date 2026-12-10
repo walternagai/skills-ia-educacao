@@ -17,7 +17,7 @@ Repositório `skills-ia-educacao`. Consulte `CLAUDE.md` para arquitetura, catego
 
 ## Escala AIAS — restrições de schema
 
-A skill `aias-consultant` (v3.0, categoria `ferramentas-praticas`) é a âncora da escala no acervo. Toda skill que referencia AIAS deve usar **exatamente** estes 5 níveis canônicos:
+A skill `aias-consultant` (categoria `ferramentas-praticas`, versão atual no frontmatter) é a âncora da escala no acervo. Toda skill que referencia AIAS deve usar **exatamente** estes 5 níveis canônicos:
 
 | Nível | Nome canônico |
 |-------|---------------|
@@ -66,7 +66,7 @@ Ao criar ou editar skills, considere a área STHEM predominante da skill e adapt
 1. **Ler contexto** — `CLAUDE.md` + `CONTRIBUTING.md` + `AGENTS.md` antes de qualquer operação
 2. **Planejar** — Se for criar skill nova, verificar se slug não existe; se for editar, ler a skill atual
 3. **Executar** — Criar/editar arquivos conforme as convenções
-4. **Auditar** — Rodar os 4 comandos de auditoria do `AGENTS.md` para verificar integridade do grafo
+4. **Auditar** — Rodar `./audit.sh` para verificar integridade do acervo, sincronia de agentes (`agents/` ↔ `.opencode/agents/`) e catálogo no `README.md`; ao criar skill nova, garantir também a catalogação em `manual/*.tex` (gate `coverage: 100%` em `.kata/config.yaml`)
 5. **Registrar** — Atualizar `CHANGELOG.md` com a mudança
 
 ## Formato de saída

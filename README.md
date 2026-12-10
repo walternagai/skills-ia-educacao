@@ -4,9 +4,9 @@ Acervo de skills que orientam a integração responsável de Inteligência Artif
 
 ## O que há neste repositório
 
-- **Manual AvalIA** (`manual/`) — *AvalIA: Kit de Avaliação Formativa com Inteligência Artificial para Professores do Ensino Superior*: manual em LaTeX (10 capítulos e 2 apêndices, 82 páginas) com rota de 60 minutos para iniciantes, instalação do OpenCode, catálogo das skills e casos de uso validados (PDF compilado em `manual/main.pdf`)
+- **Manual AvalIA** (`manual/`) — *AvalIA: Kit de Avaliação Formativa com Inteligência Artificial para Professores do Ensino Superior*: manual em LaTeX (10 capítulos e 2 apêndices, 80 páginas) com rota de 60 minutos para iniciantes, instalação do OpenCode, catálogo das skills e casos de uso validados (PDF compilado em `manual/main.pdf`)
 - **Skills temáticas** (`skills/*/SKILL.md`) — 62 skills prontas para instalar em CLIs de IA (contagem atual: `ls skills | wc -l`)
-- **Subagentes** (`agents/` e `.opencode/agents/`) — 6 agentes especializados (formatado/OpenCode, ex.: `artesao-de-skills`, `planejador-pedagogico`)
+- **Subagentes** (`agents/` e `.opencode/agents/`) — 6 agentes especializados (formato OpenCode, ex.: `artesao-de-skills`, `planejador-pedagogico`)
 - **Scripts de instalação** (`install-skills.sh` / `uninstall-skills.sh`) — instalam/removem as skills em Claude Code, OpenCode, Codex, Gemini CLI e Antigravity
 - **Scripts de diagnóstico** (`doctor-skills.sh` / `info-skills.sh`) — verificam pré-requisitos do ambiente e o estado da instalação do acervo por CLI
 - **Equivalente Windows nativo** (`*.bat`) — as quatro funções acima em batch para CMD/PowerShell do Windows 10/11: `install-skills.bat`, `uninstall-skills.bat`, `doctor-skills.bat`, `info-skills.bat`
@@ -37,7 +37,7 @@ A escala é **não hierárquica** (nenhum nível é superior a outro) e **cumula
 # A partir do diretório raiz deste repositório
 ./install-skills.sh --all                  # instala em todos os destinos (mesmo sem CLI)
 ./install-skills.sh --claude --opencode    # destinos explícitos
-./install-skills.sh --dry-run              # mostra o que seria feito sem copiar
+./install-skills.sh --all --dry-run        # mostra o que seria feito sem copiar
 ```
 
 O `install-skills.sh` instala as skills e, quando o destino `opencode` é selecionado (`--opencode`/`--all`), também os 6 subagentes de `agents/` e `.opencode/agents/` (específicos do OpenCode; nos demais destinos, só as skills — ver "Compatibilidade entre CLIs" abaixo). O mesmo vale para o `install-skills.bat` no Windows nativo. Para remover:
@@ -53,7 +53,7 @@ No **Windows nativo** (CMD ou PowerShell), use os equivalentes em batch: `.\inst
 Antes de instalar, `doctor-skills` verifica os pré-requisitos (bash, curl, git, node >= 18, npm, CLIs); depois de instalar, `info-skills` informa o estado da instalação por CLI:
 
 ```bash
-./doctor-skills.sh --all          # averigua pré-requisitos (add --fix para instalar CLIs ausentes via npm)
+./doctor-skills.sh --all          # averigua pré-requisitos (adicione --fix para instalar CLIs ausentes via npm)
 ./info-skills.sh                  # estado da instalação nos CLIs detectados
 ./info-skills.sh --all --verbose  # todos os destinos + lista skills faltantes
 ```
@@ -78,7 +78,7 @@ Os seis subagentes são diferentes: seus arquivos em `agents/` e `.opencode/agen
 
 ## Manual AvalIA
 
-O manual *AvalIA: Kit de Avaliação Formativa com Inteligência Artificial para Professores do Ensino Superior* (`manual/`) é o guia completo do acervo (82 páginas): apresenta a Escala AIAS, instala o OpenCode passo a passo, cataloga as 62 skills e os 6 subagentes, traz casos de uso validados em sala e inclui apêndices para iniciantes (Git) e para manutenção do acervo. Para quem está começando, há rota de 60 minutos, kit inicial de 5 skills e textos prontos para o plano de ensino. Compile-o com `manual/compilar.sh` ou `make -C manual`; o PDF pronto está em `manual/main.pdf`.
+O manual *AvalIA: Kit de Avaliação Formativa com Inteligência Artificial para Professores do Ensino Superior* (`manual/`) é o guia completo do acervo (80 páginas): apresenta a Escala AIAS, instala o OpenCode passo a passo, cataloga as 62 skills e os 6 subagentes, traz casos de uso validados em sala e inclui apêndices para iniciantes (Git) e para manutenção do acervo. Para quem está começando, há rota de 60 minutos, kit inicial de 5 skills e textos prontos para o plano de ensino. Compile-o com `manual/compilar.sh` ou `make -C manual`; o PDF pronto está em `manual/main.pdf`.
 
 ## Skills disponíveis
 
