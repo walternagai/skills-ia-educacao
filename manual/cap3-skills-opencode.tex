@@ -5,13 +5,13 @@
 \begin{itemize}
   \item Diferenciar uma skill de um \emph{prompt} solto e compreender a inje{\c c}{\~a}o de contexto sob demanda;
   \item Reconhecer a estrutura de um arquivo \texttt{SKILL.md} (frontmatter YAML e as oito se{\c c}{\~o}es fixas);
-  \item Invocar skills pela sintaxe \texttt{/nome-da-skill} na interface do OpenCode;
+  \item Invocar skills pela sintaxe \texttt{@nome-da-skill} na TUI ou Desktop do OpenCode v2.5.0 (ou \texttt{/nome-da-skill} em clientes como o Claude Code);
   \item Entender o ciclo de vida de uma skill, da instala{\c c}{\~a}o ao racioc{\'i}nio guiado.
 \end{itemize}
 \end{objetivos}
 
 \begin{dicaopencode}
-\textbf{Como ler este cap{\'i}tulo na primeira semana}: se voc{\^e} s{\'o} quer usar as skills em sala, leia as Se{\c c}{\~o}es ``O Paradigma'', ``Anatomia'' (s{\'o} o exemplo de \texttt{/ia-educacao-rubrica}) e ``Como o OpenCode Opera as Skills'' e pule o resto. O Ap{\^e}ndice~\ref{ap:mantenedor} trata do grafo de depend{\^e}ncias e da auditoria do acervo; {\'e} leitura opcional para quem mant{\'e}m o acervo (criar ou auditar skills) e pode ficar para depois do Cap{\'i}tulo~\ref{cap:casos-de-uso}.
+\textbf{Como ler este cap{\'i}tulo na primeira semana}: se voc{\^e} s{\'o} quer usar as skills em sala, leia as Se{\c c}{\~o}es ``O Paradigma'', ``Anatomia'' (s{\'o} o exemplo de \texttt{@ia-educacao-rubrica}) e ``Como o OpenCode Opera as Skills'' e pule o resto. O Ap{\^e}ndice~\ref{ap:mantenedor} trata do grafo de depend{\^e}ncias e da auditoria do acervo; {\'e} leitura opcional para quem mant{\'e}m o acervo (criar ou auditar skills) e pode ficar para depois do Cap{\'i}tulo~\ref{cap:casos-de-uso}.
 \end{dicaopencode}
 
 \section{O Paradigma de Skills em Assistentes de Intelig{\^e}ncia Artificial}
@@ -92,7 +92,7 @@ Ap{\'o}s o frontmatter, o corpo do texto {\'e} organizado em exatamente oito se{
 O \textbf{OpenCode} implementa uma arquitetura baseada em agentes com chamada de ferramentas (\emph{tool calling}). Ao ser inicializado, o execut{\'a}vel do OpenCode varre os diret{\'o}rios de extens{\~o}es e monta no \emph{prompt de sistema} uma lista sin{\'o}ptica com o identificador e a descri{\c c}{\~a}o de cada skill registrada.
 
 \begin{conceitochave}
-\textbf{Invoca{\c c}{\~a}o por Barra (\emph{Slash Command})}: Toda skill deste acervo pode ser acionada pelo usu{\'a}rio por meio da sintaxe \texttt{/nome-da-skill}, com a barra antecedendo o slug can{\^o}nico. Por exemplo, a skill de rubricas {\'e} invocada como \texttt{/ia-educacao-rubrica} e a consultoria da Escala AIAS como \texttt{/aias-consultant}. Tamb{\'e}m {\'e} poss{\'i}vel mencionar a skill no texto do \emph{prompt}, mas esse reconhecimento depende do cliente e do modelo; use a barra quando precisar de uma ativa{\c c}{\~a}o determin{\'i}stica.
+\textbf{Invoca{\c c}{\~a}o Expl{\'i}cita (\texttt{@slug})}: No OpenCode v2.5.0 (TUI e Desktop), toda skill e subagente deste acervo podem ser acionados diretamente pelo arroba antecedendo o slug can{\^o}nico -- por exemplo, \texttt{@ia-educacao-rubrica} ou \texttt{@aias-consultant} (a barra \texttt{/} fica reservada aos comandos internos do OpenCode, como \texttt{/models} e \texttt{/connect}; em clientes como o Claude Code, usa-se \texttt{/nome-da-skill}). Tamb{\'e}m {\'e} poss{\'i}vel apenas descrever a necessidade no texto do \emph{prompt}, mas a sele{\c c}{\~a}o autom{\'a}tica varia conforme o modelo e as skills instaladas; use \texttt{@slug} sempre que precisar de ativa{\c c}{\~a}o determin{\'i}stica.
 \end{conceitochave}
 
 A Figura~\ref{fig:fluxo-skill} sintetiza esse ciclo, da declara{\c c}{\~a}o inicial ao racioc{\'i}nio guiado.
@@ -103,7 +103,7 @@ A Figura~\ref{fig:fluxo-skill} sintetiza esse ciclo, da declara{\c c}{\~a}o inic
     \small
     \begin{enumerate}
       \item \textbf{Declara{\c c}{\~a}o Inicial}: O OpenCode exp{\~o}e a ferramenta interna \texttt{skill(name="...")} e lista os metadados de todas as skills instaladas em \texttt{\textasciitilde/.config/opencode/skills/};
-      \item \textbf{Detec{\c c}{\~a}o de Inten{\c c}{\~a}o}: O usu{\'a}rio formula uma demanda docente (ex.: \emph{``Gere uma rubrica anal{\'i}tica para um semin{\'a}rio de f{\'i}sica experimental com 4 crit{\'e}rios e n{\'i}vel AIAS 2''}) ou digita diretamente o comando de barra \texttt{/ia-educacao-rubrica};
+      \item \textbf{Detec{\c c}{\~a}o de Inten{\c c}{\~a}o}: O usu{\'a}rio formula uma demanda docente (ex.: \emph{``Gere uma rubrica anal{\'i}tica para um semin{\'a}rio de f{\'i}sica experimental com 4 crit{\'e}rios e N{\'i}vel 2 -- Planejamento Assistido por IA''}) ou seleciona diretamente \texttt{@ia-educacao-rubrica};
       \item \textbf{Invoca{\c c}{\~a}o da Ferramenta}: O OpenCode (ou o modelo, quando a skill {\'e} mencionada no texto) reconhece o identificador e executa a chamada de fun{\c c}{\~a}o:
       \begin{center}
         \texttt{[tool\_call: skill(name="ia-educacao-rubrica")]}
@@ -117,6 +117,6 @@ A Figura~\ref{fig:fluxo-skill} sintetiza esse ciclo, da declara{\c c}{\~a}o inic
 \end{figure}
 
 \begin{dicaopencode}
-\textbf{Prontid{\~a}o de Execu{\c c}{\~a}o no Reposit{\'o}rio}: Ao contr{\'a}rio de ambientes que exigem o comando manual de adi{\c c}{\~a}o de pacotes externos, no OpenCode as skills disponibilizadas no diret{\'o}rio de configura{\c c}{\~a}o j{\'a} ficam imediatamente acess{\'i}veis por meio do comando de barra \texttt{/nome-da-skill}. N{\~a}o {\'e} necess{\'a}rio executar comandos como \texttt{npx skills add}; a detec{\c c}{\~a}o e o acionamento ocorrem de maneira fluida e nativa.
+\textbf{Prontid{\~a}o de Execu{\c c}{\~a}o no Reposit{\'o}rio}: Ao contr{\'a}rio de ambientes que exigem o comando manual de adi{\c c}{\~a}o de pacotes externos, no OpenCode as skills instaladas em \path{~/.config/opencode/skills/} ficam imediatamente acess{\'i}veis via \texttt{@nome-da-skill}. N{\~a}o {\'e} necess{\'a}rio executar \texttt{npx skills add} (comando espec{\'i}fico do Claude Code); no OpenCode, utilize \texttt{./install-skills.sh --opencode} (ou \texttt{.\textbackslash install-skills.bat --opencode} no Windows).
 \end{dicaopencode}
 

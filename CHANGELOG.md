@@ -5,6 +5,22 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.38] — 2026-12-10
+
+### Alterado
+- **Revisão pedagógica do Manual AvalIA para professores e pesquisadores (`manual/main.pdf` recompilado: 90 páginas, 0 erros, 0 referências/citações indefinidas):**
+  - **Sintaxe unificada para OpenCode `v2.5.0` (`@slug`):** corrigidas todas as ocorrências residuais de `/nome-da-skill` em `manual/cap1-introducao.tex`, `manual/cap3-skills-opencode.tex`, `manual/cap5-desktop.tex`, `manual/cap9-agentes-skills.tex` e `manual/apendice-b-mantenedor.tex` (preservando a nota de que `/slug` aplica-se a CLIs como o Claude Code).
+  - **Atuação docente como pesquisador e orientador:**
+    - `manual/cap8-explicar-estudantes.tex`: adicionado modelo copiável da seção *"Uso de Inteligência Artificial Generativa"* para artigos científicos, TCCs, dissertações e teses (alinhado ao Guia UNIFEI 2026 e à Portaria CNPq nº 2664/2026).
+    - `manual/cap10-casos-de-uso.tex`: adicionado o **Caso 6 — Elaborando e Orientando Pesquisa Acadêmica (Artigos, TCCs e Dissertações)** com `@ia-educacao-pesquisa`, `@ia-educacao-escrita`, `@ia-educacao-verificacao` e `@ia-educacao-superior`.
+  - **Clareza, reprodutibilidade e redução de sobrecarga cognitiva:**
+    - `manual/cap1-introducao.tex`: apontamento direto na *Rota Rápida* para a alternativa gráfica (**OpenCode Desktop** / Web UI no Cap. 5).
+    - `manual/cap9-agentes-skills.tex`: removida a contradição sobre seleção automática sem `@slug`, alinhando à recomendação explícita do Cap. 10.
+    - `manual/cap10-casos-de-uso.tex`: adicionados tempo estimado e insumo recomendado nos Casos 1–6, sintaxe `@slug` + nomes canônicos AIAS nos *prompts* dos Casos 2–5 e substituído o parágrafo denso de validação empírica por síntese estruturada (`v1.18` → `v2.2.6` → `v2.5.0`).
+  - `manual/main.tex` e `README.md`: edição atualizada para `v0.10.38` e contagem de páginas sincronizada (`88` → `90`).
+
+---
+
 ## [0.10.37] — 2026-12-10
 
 ### Alterado

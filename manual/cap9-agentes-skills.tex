@@ -11,7 +11,7 @@
 \end{objetivos}
 
 \begin{dicaopencode}
-\textbf{Kit inicial (primeira semana)}: comece por estes e ignore o resto do cat{\'a}logo por enquanto. Skills: \path{aias-consultant} (qual n{\'i}vel AIAS usar), \path{ia-educacao-bloom} (verbos e n{\'i}vel cognitivo), \path{ia-educacao-rubrica} (rubrica anal{\'i}tica), \path{ia-educacao-avaliacao} (redesenhar a atividade) e \path{ia-educacao-feedback} (devolutiva \emph{Feed Up/Back/Forward}). Subagentes: \path{@planejador-pedagogico} (planejar a disciplina) e \path{@construtor-de-avaliacoes} (montar prova com gabarito). Como escolher: descreva a tarefa com suas palavras ou digite \texttt{/} para skills e \texttt{@} para subagentes; o cat{\'a}logo completo abaixo {\'e} refer{\^e}ncia, n{\~a}o leitura obrigat{\'o}ria.
+\textbf{Kit inicial (primeira semana)}: comece por estes e ignore o resto do cat{\'a}logo por enquanto. Skills: \path{aias-consultant} (qual n{\'i}vel AIAS usar), \path{ia-educacao-bloom} (verbos e n{\'i}vel cognitivo), \path{ia-educacao-rubrica} (rubrica anal{\'i}tica), \path{ia-educacao-avaliacao} (redesenhar a atividade) e \path{ia-educacao-feedback} (devolutiva \emph{Feed Up/Back/Forward}). Subagentes: \path{@planejador-pedagogico} (planejar a disciplina) e \path{@construtor-de-avaliacoes} (montar prova com gabarito). Como escolher: descreva a tarefa com suas palavras ou digite \texttt{@} na TUI/Desktop do OpenCode v2.5.0 para selecionar tanto skills quanto subagentes (em outros CLIs como o Claude Code, usa-se \texttt{/} para skills); o cat{\'a}logo completo abaixo {\'e} refer{\^e}ncia, n{\~a}o leitura obrigat{\'o}ria.
 \end{dicaopencode}
 
 \begin{adaptacaoarea}
@@ -22,12 +22,12 @@
   \item \emph{Sociais Aplicadas (Administra{\c c}{\~a}o, Direito, Economia, Contabilidade, Servi{\c c}o Social)}: \path{ia-educacao-planejamento-reverso} (alinhamento ao PPC), \path{ia-educacao-avaliacao-projeto} (planos de neg{\'o}cios e est{\'a}gios), \path{ia-educacao-portfolio} (portf{\'o}lio reflexivo), \path{ia-educacao-visualizacao-dados} (gr{\'a}ficos para relat{\'o}rios e pareceres) e \path{ia-educacao-pesquisa} (revis{\~a}o de literatura aplicada);
   \item \emph{Engenharias e Ci{\^e}ncias Exatas}: \path{ia-educacao-banco-questoes} (banco por n{\'i}vel de Bloom), \path{ia-educacao-mcq} (distratores por equ{\'i}voco de c{\'a}lculo), \path{ia-educacao-rubrica} (memoriais e projetos), \path{ia-educacao-peer-instruction} (vota{\c c}{\~a}o em sala) e \path{ia-educacao-visualizacao-dados} (relat{\'o}rios t{\'e}cnicos).
 \end{itemize}
-Como nos casos do Cap{\'i}tulo~\ref{cap:casos-de-uso}, basta descrever a tarefa com suas palavras: a detec{\c c}{\~a}o sem{\^a}ntica seleciona a skill -- n{\~a}o {\'e} preciso decorar slugs.
+Para resultados mais previs{\'i}veis -- especialmente quando a tarefa {\'e} espec{\'i}fica de um dom{\'i}nio ou h{\'a} outras skills instaladas -- cite explicitamente \texttt{@slug} no \emph{prompt} (ver Cap{\'i}tulo~\ref{cap:casos-de-uso}).
 \end{adaptacaoarea}
 
 \section{A Arquitetura de Subagentes no OpenCode}
 
-Enquanto uma \emph{skill} fornece o conhecimento procedimental para uma a{\c c}{\~a}o circunscrita (ver Cap{\'i}tulo~\ref{cap:skills-opencode} para a defini{\c c}{\~a}o de skill, o padr{\~a}o \texttt{SKILL.md} e a sintaxe de invoca{\c c}{\~a}o por barra), um \textbf{agente} (ou \emph{subagente}) atua como um especialista aut{\^o}nomo orientado a metas educacionais complexas, coordenando m{\'u}ltiplas skills e operando sob pol{\'i}ticas de permiss{\~a}o estritas de seguran{\c c}a.
+Enquanto uma \emph{skill} fornece o conhecimento procedimental para uma a{\c c}{\~a}o circunscrita (ver Cap{\'i}tulo~\ref{cap:skills-opencode} para a defini{\c c}{\~a}o de skill, o padr{\~a}o \texttt{SKILL.md} e a sintaxe de invoca{\c c}{\~a}o via \texttt{@slug}), um \textbf{agente} (ou \emph{subagente}) atua como um especialista aut{\^o}nomo orientado a metas educacionais complexas, coordenando m{\'u}ltiplas skills e operando sob pol{\'i}ticas de permiss{\~a}o estritas de seguran{\c c}a.
 
 No OpenCode, os agentes s{\~a}o declarados com frontmatter YAML e regras de permiss{\~a}o por ferramenta (\texttt{read}, \texttt{glob}, \texttt{grep}, \texttt{edit} e \texttt{bash}):
 

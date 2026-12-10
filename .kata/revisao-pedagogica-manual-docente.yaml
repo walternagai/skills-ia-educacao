@@ -1,0 +1,163 @@
+schema_version: 1
+task: revisao-pedagogica-manual-docente
+status: approved
+domain: docs
+done: 'Corrigidas todas as inconsistências e lacunas pedagógicas identificadas na
+  análise crítica do Manual AvalIA para professores/pesquisadores: unificação /slug→@slug
+  (cap1, cap3, cap5, cap9, cap10, apendice-b), modelo pronto de declaração para artigo/TCC/dissertação
+  (cap8), Caso 6 de pesquisa/orientação (cap10), síntese estruturada da validação
+  empírica + tempo/insumo nos Casos 1–6 (cap10), remoção da contradição no cap9, apontamento
+  para Desktop na Rota Rápida (cap1), PDF recompilado (90 páginas, 0 erros) e README/CHANGELOG
+  sincronizados — verificado via kata --verify-task e kata --judge.'
+kata_version: 0.18.0
+fit:
+  trivial: false
+  route: code-loop
+  reason: Usuário solicitou abrir task kata para corrigir todos os pontos e severidades
+    da análise crítica do manual para professores e pesquisadores (incluindo orientação
+    de artigos, TCCs e dissertações).
+  answered: true
+  skipped: false
+think:
+  problem: 'O Manual AvalIA apresentava: (1) 5 capítulos/apêndices ainda citando /slug
+    em vez de @slug para o OpenCode v2.5.0; (2) lacuna para o perfil pesquisador/orientador
+    (sem caso de uso de pesquisa/TCC/dissertação no Cap. 10 e sem modelo pronto da
+    seção ''Uso de Inteligência Artificial Generativa'' no Cap. 8); (3) caixa de validação
+    empírica de ~400 palavras no Cap. 10, ausência de tempo/insumo e /slug nos Casos
+    2–5, e contradição no Cap. 9 sobre seleção automática.'
+  assumptions:
+  - OpenCode v2.5.0 usa @slug na TUI e Desktop para skills e subagentes; /slug permanece
+    válido apenas em clientes como Claude Code
+  - Nenhuma das 62 skills/*/SKILL.md nem os 6 agents/*.md são alterados nesta task
+    — escopo restrito a manual/, README.md e CHANGELOG.md
+  - Os 3 gates de .kata/config.yaml (./audit.sh --quiet, compilação do manual e coverage
+    100%) permanecem obrigatórios
+  alternatives:
+  - 'alt A: corrigir apenas as ocorrências de /slug→@slug — descartado: deixaria sem
+    resposta as lacunas de alta/média severidade para professores/pesquisadores'
+  - 'alt B: executar todas as correções identificadas (sintaxe @slug, modelo Cap.
+    8, Caso 6 Cap. 10, reestruturação empírica e metadados dos Casos 1–6, Cap. 1/Cap.
+    9) em uma task cirúrgica — escolhido: atende integralmente ao pedido do usuário'
+  unknowns: |
+    RESOLVIDO via inspeção direta de todos os arquivos do manual:
+    1. Ocorrências de /slug mapeadas com grep em cap1, cap3, cap5, cap9 e apendice-b.
+    2. Cap. 8 possuía modelos apenas para atividade e plano de ensino; adicionado modelo pronto para artigo/TCC/dissertação.
+    3. Cap. 10 agora conta com Caso 6 (Pesquisa, TCC e Dissertações), tempo/insumo nos Casos 1–6 e síntese em bullets da validação empírica.
+  answered: true
+  skipped: false
+simplify:
+  minimum_code: true
+  no_single_use_abstractions: true
+  no_speculative_config: true
+  notes: Edições restritas aos arquivos .tex com achados reais, manual/main.pdf recompilado,
+    README.md (páginas) e CHANGELOG.md (v0.10.38).
+  answered: true
+  skipped: false
+intent:
+  code_does: Cinco arquivos do manual citavam /slug para OpenCode v2.5.0, Cap. 9 afirmava
+    que não era preciso usar slug contradizendo Cap. 10, Cap. 8 não tinha modelo copiável
+    para artigo/TCC/dissertação e Cap. 10 não tinha Caso 6 de pesquisa.
+  check_expects: .kata/config.yaml exige ./audit.sh --quiet, compilação limpa de manual/
+    e coverage 100% em manual/*.tex.
+  spec_says: Usuário solicitou corrigir todos os pontos e severidades da análise crítica,
+    contemplando o professor como pesquisador e orientador de artigos, TCCs e dissertações.
+  all_agree: false
+  conflict_resolution: Alinhados todos os capítulos à sintaxe @slug do OpenCode v2.5.0,
+    adicionados modelo copiável (Cap. 8) e Caso 6 de pesquisa/orientação (Cap. 10),
+    e simplificada a caixa empírica do Cap. 10.
+  answered: true
+  skipped: false
+surgical:
+  files:
+  - path: CHANGELOG.md
+    necessary: true
+  - path: README.md
+    necessary: true
+  - path: manual/main.tex
+    necessary: true
+  - path: manual/cap1-introducao.tex
+    necessary: true
+  - path: manual/cap3-skills-opencode.tex
+    necessary: true
+  - path: manual/cap5-desktop.tex
+    necessary: true
+  - path: manual/cap8-explicar-estudantes.tex
+    necessary: true
+  - path: manual/cap9-agentes-skills.tex
+    necessary: true
+  - path: manual/cap10-casos-de-uso.tex
+    necessary: true
+  - path: manual/apendice-b-mantenedor.tex
+    necessary: true
+  - path: manual/main.pdf
+    necessary: true
+  removed_imports_clean: true
+  answered: true
+  skipped: false
+verify:
+  ruff_clean: true
+  tests_pass: true
+  coverage_pct: 100.0
+  coverage_pass: true
+  success_criteria_met: true
+  attempts: 0
+  hand_back: false
+  gate_used: 100.0
+  commands:
+    lint: ./audit.sh --quiet
+    test: 'bash -c t=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh
+      > /dev/null 2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA
+      na compilacao do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm
+      -rf "$t"'
+    coverage: bash -c tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do
+      grep -rqF -- "$(basename "$d")" manual/*.tex && cov=$((cov+1)); done; printf
+      "TOTAL %d %d %d%%\n" "$tot" "$((tot-cov))" "$((cov*100/tot))"
+  command_argv:
+    lint:
+    - ./audit.sh
+    - --quiet
+    test:
+    - bash
+    - -c
+    - 't=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh > /dev/null
+      2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA na compilacao
+      do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm -rf "$t"'
+    coverage:
+    - bash
+    - -c
+    - tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do grep -rqF -- "$(basename
+      "$d")" manual/*.tex && cov=$((cov+1)); done; printf "TOTAL %d %d %d%%\n" "$tot"
+      "$((tot-cov))" "$((cov*100/tot))"
+  started_at: '2026-12-10T15:22:10+00:00'
+  ran_at: '2026-12-10T15:22:18+00:00'
+  coverage_pattern_used: ^TOTAL[^\S\n]+(?:[^\n]*[ \t])?([+-]?\d+(?:\.\d+)?)%[ \t]*\r?$
+auth:
+  action_taken: false
+  authorized: false
+  action: ''
+  quote: ''
+pending:
+  action: Commitar as alterações (v0.10.38) e rodar kata --stamp revisao-pedagogica-manual-docente
+    após o commit
+  documented: true
+twins:
+  searched: true
+  pattern: \\texttt\{/(ia-educacao|aias)
+  result: 0 ocorrências restantes de /ia-educacao* ou /aias* em manual/*.tex
+  defect_fixed: true
+  matches_count: 0
+  files_count: 0
+  fix_applied: true
+preflight:
+  skills_missing: []
+artifact:
+  intent_owed: true
+  intent_present: true
+  auth_owed: false
+  auth_present: true
+  pending_owed: true
+  pending_present: true
+  twins_owed: true
+  twins_present: true
+base_commit: 82ad40fd8efc6e4e300917f80cf54c537c8208fb
+approved_commit: 82ad40fd8efc6e4e300917f80cf54c537c8208fb
