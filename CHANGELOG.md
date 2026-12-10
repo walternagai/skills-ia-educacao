@@ -5,6 +5,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.37] — 2026-12-10
+
+### Alterado
+- **Adaptação do Manual AvalIA para demonstrações docentes em ambiente limpo e uso determinístico de `@slug`:**
+  - `manual/cap4-instalacao.tex`: adicionada orientação prática para docentes/pesquisadores sobre instalação exclusiva com `--opencode`, isolamento de skills de outros harnesses (`OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`) e perfil temporário para oficinas (`HOME=/tmp/perfil-avalia`).
+  - `manual/cap10-casos-de-uso.tex`: incorporada a chamada explícita `@slug` nos 5 *prompts* STHEM (*Science*, *Technology*, *Humanities*, *Engineering*, *Mathematics*) e registrado o resultado da validação em ambiente limpo no OpenCode `v2.5.0` (**5/5 cenários** carregando exatamente as skills esperadas).
+
+---
+
 ## [0.10.36] — 2026-12-10
 
 ### Adicionado
