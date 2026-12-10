@@ -5,6 +5,30 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.36] — 2026-12-10
+
+### Adicionado
+- **8 capturas de tela reais do OpenCode `v2.5.0` em `manual/figuras/`** incorporadas ao Manual AvalIA:
+  - `opencode-instalacao-info.png` (Cap. 4): conferência de `opencode --version` (`v2.5.0`) e `./info-skills.sh --opencode` (62/62 skills e 6/6 subagentes).
+  - `opencode-tui-inicial.png` (Cap. 4): tela inicial da TUI no repositório AvalIA (`Build`, `Shift+Tab`, `Ctrl+P`, `v2.5.0`).
+  - `opencode-tui-skills.png` (Cap. 4): invocação de skills do acervo via `@ia-educacao-` (com rótulo `skill`).
+  - `opencode-tui-commands.png` (Cap. 4): paleta de comandos (`Ctrl+P`) com atalhos de sessão (`Ctrl+X L`), modelo (`Ctrl+X M`) e *diff viewer*.
+  - `opencode-desktop-interface.png` (Cap. 5): interface gráfica em português do OpenCode `v2.5.0` (compartilhada entre Desktop App e Web UI `opencode serve`).
+  - `opencode-tui-models.png` (Cap. 6): seletor interativo de modelos gratuitos (`Ctrl+X M` filtrado por `free`).
+  - `opencode-tui-subagentes.png` (Cap. 10): seleção de subagente (`@planejador-pedagogico`, rótulo `agent`) na TUI.
+  - `opencode-caso-uso-execucao.png` (Cap. 10): execução real de `opencode run -m opencode/mimo-v2.6-flash-free` carregando `aias-consultant` e gerando declaração AIAS Nível 3.
+
+### Alterado
+- **Manual AvalIA atualizado para o OpenCode `v2.5.0` e OpenCode Desktop (`manual/main.pdf` recompilado: 88 páginas, 0 erros, 0 referências/citações indefinidas):**
+  - `manual/main.tex`: capa, metadados e resumo atualizados para edição `v0.10.36` (dezembro de 2026) e OpenCode `v2.5.0` (CLI/TUI, Web UI e Desktop).
+  - `manual/cap4-instalacao.tex`: versão de exemplo `opencode v2.5.0`, gerenciamento de credenciais via `opencode auth` (`login`/`list`), documentação da mudança de invocação na TUI (`@slug` para skills e subagentes; `/` para comandos internos) e 4 screenshots reais.
+  - `manual/cap5-desktop.tex`: nova subseção dedicada ao **OpenCode Desktop App** (instaladores Windows `.exe`/MS Store, macOS `.dmg`/Homebrew cask, Linux `.deb`/`.rpm`/`.AppImage`, modos `Build` vs. `Plan`), manutenção de `opencode serve` e screenshot da interface gráfica.
+  - `manual/cap6-modelos-gratuitos.tex`: catálogo gratuito recatalogado para `opencode models` na `v2.5.0` — saíram 6 modelos (`deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `inkling-2-small-free`, `flint-40b-free`, `beam-free`, `crouton-alpha-free`), permanecem 4 (`mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `iceman-free`), entraram 7 em `opencode/` (`flint-v1.1-free`, `hy4-flash-free`, `muse-ember-1.1-free`, `seaglass-alpha-free`, `subq-savant-1.4-free`, `tidepool-alpha-free`, `tinsel-alpha-free`) + menção a `opencode-go/`, e screenshot do seletor `/models`.
+  - `manual/cap10-casos-de-uso.tex`: nota de invocação atualizada para `@slug` na `v2.5.0` (inclusive em *Como reproduzir os cenários*), registro honesto da reexecução dos 5 cenários STHEM + `aias-consultant` na `v2.5.0` e 2 screenshots reais.
+  - `README.md`: contagem de páginas do `manual/main.pdf` atualizada (`80` → `88` páginas).
+
+---
+
 ## [0.10.35] — 2026-12-10
 
 ### Corrigido

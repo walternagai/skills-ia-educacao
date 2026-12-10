@@ -24,14 +24,26 @@ O OpenCode disponibiliza dois modos gr{\'a}ficos complementares:
   \item \textbf{OpenCode Desktop App}: Aplicativo nativo empacotado que integra o motor do agente a uma janela aut{\^o}noma com gerenciamento de janelas e notifica{\c c}{\~o}es do sistema.
 \end{itemize}
 
-\section{Iniciando a Interface Web e Desktop}
+\section{Instalando e Iniciando o OpenCode Desktop e a Interface Web}
 
-Esta se{\c c}{\~a}o descreve a Interface Web iniciada pelo terminal. O aplicativo Desktop {\'e} uma modalidade separada, distribu{\'i}da em beta para macOS, Windows e Linux (instaladores em \url{https://opencode.ai/download}); quando estiver dispon{\'i}vel para o seu sistema, abra-o pelo menu de aplicativos e selecione a pasta da disciplina. O fluxo de sess{\~a}o, modelo, permiss{\~o}es e revis{\~a}o de arquivos {\'e} equivalente, mas os menus podem variar conforme a vers{\~a}o.
+\subsection{OpenCode Desktop App (Aplicativo Nativo)}
 
-Para inicializar a Interface Web no diret{\'o}rio da sua disciplina ou material did{\'a}tico, execute no terminal:
+O \textbf{OpenCode Desktop} empacota a mesma interface gr{\'a}fica da vers{\~a}o web em um aplicativo nativo para \textbf{macOS}, \textbf{Windows} e \textbf{Linux}, com gerenciamento pr{\'o}prio de janelas e notifica{\c c}{\~o}es do sistema. Os instaladores oficiais est{\~a}o dispon{\'i}veis em \url{https://opencode.ai/download}:
 
-\begin{lstlisting}[language=bash, caption={Iniciando a interface visual do OpenCode}]
-# Inicia o servidor local que disponibiliza a interface web
+\begin{itemize}
+  \item \textbf{Windows}: instalador execut{\'a}vel (\texttt{.exe}) ou pacote pela Microsoft Store;
+  \item \textbf{macOS}: imagem \texttt{.dmg} (Apple Silicon ou Intel) ou via Homebrew (\texttt{brew install -{}-cask opencode-desktop});
+  \item \textbf{Linux}: pacotes nativos \texttt{.deb}, \texttt{.rpm} ou \texttt{.AppImage} (ap{\'o}s instalar o pacote \texttt{.deb}, o aplicativo aparece no menu do sistema como \emph{OpenCode}).
+\end{itemize}
+
+Ao abrir o aplicativo Desktop, basta selecionar a pasta da sua disciplina (ou o reposit{\'o}rio clonado), escolher o modo de agente (\textbf{Build} para criar/editar arquivos ou \textbf{Plan} para planejamento somente leitura), selecionar o modelo no menu inferior e enviar o pedido. As 62 skills e os 6 subagentes instalados em \path{~/.config/opencode/} ficam automaticamente dispon{\'i}veis ao digitar \texttt{@} no campo de mensagem.
+
+\subsection{Interface Web Local (\texttt{opencode serve})}
+
+Caso voc{\^e} n{\~a}o possa instalar aplicativos nativos no computador institucional ou prefira trabalhar pelo navegador, inicie o servidor web embutido no diret{\'o}rio da disciplina:
+
+\begin{lstlisting}[language=bash, caption={Iniciando a interface web local do OpenCode v2.5.0}]
+# Inicia o servidor local (API v2 + interface web)
 opencode serve
 
 # Para trabalhar na pasta de uma disciplina especifica, entre nela antes:
@@ -39,7 +51,14 @@ cd ~/documentos/disciplinas/minha-disciplina/
 opencode serve
 \end{lstlisting}
 
-O terminal exibir{\'a} o endere{\c c}o de acesso local (por padr{\~a}o, \url{http://127.0.0.1:4096} ou porta din{\^a}mica equivalente) e uma senha de acesso; abra o endere{\c c}o no navegador e informe essa senha para entrar na sess{\~a}o gr{\'a}fica.
+O terminal exibir{\'a} o endere{\c c}o local (por padr{\~a}o, \url{http://127.0.0.1:4096} ou porta informada em \texttt{-{}-port}) e uma senha gerada automaticamente; abra o endere{\c c}o no navegador e informe essa senha para entrar na sess{\~a}o gr{\'a}fica. A Figura~\ref{fig:opencode-desktop-interface} mostra a tela principal em portugu{\^e}s do OpenCode v2.5.0, compartilhada entre o aplicativo Desktop e a Interface Web.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/opencode-desktop-interface.png}
+  \caption{Interface gr{\'a}fica real do OpenCode v2.5.0 (compartilhada entre Desktop App e Web UI \texttt{opencode serve}), exibindo o campo de entrada (\texttt{/} para comandos, \texttt{@} para skills e subagentes), seletor de agente (\texttt{Build}), seletor de modelo e projeto ativo.}
+  \label{fig:opencode-desktop-interface}
+\end{figure}
 
 \begin{dicaopencode}
 \textbf{Acesso Remoto ou em Rede Local}: {\'E} poss{\'i}vel iniciar o servidor definindo porta e hostname (por exemplo, \texttt{opencode serve -{}-port 8080 -{}-hostname 0.0.0.0}) para que voc{\^e} acesse seu assistente a partir de um tablet ou outro computador conectado {\`a} rede da universidade. Ao subir, o servidor exibe uma senha de acesso gerada automaticamente; para fixar a sua pr{\'o}pria senha, defina a vari{\'a}vel \texttt{OPENCODE\_SERVER\_PASSWORD} antes de iniciar: \mbox{\texttt{OPENCODE\_SERVER\_PASSWORD=suasenha}} \mbox{\texttt{opencode}} \mbox{\texttt{serve}} \mbox{\texttt{-{}-port}} \mbox{\texttt{8080}} \mbox{\texttt{-{}-hostname}} \mbox{\texttt{0.0.0.0}}. Como o servi{\c c}o fica acess{\'i}vel a quem alcan{\c c}ar o endere{\c c}o, mantenha-o apenas na rede local ou institucional (ver Cap{\'i}tulo~\ref{cap:etica-transparencia}).

@@ -1,0 +1,192 @@
+schema_version: 1
+task: revisao-manual-opencode-v2-5
+status: approved
+domain: docs
+done: Manual AvalIA (main.tex, cap4, cap5-desktop, cap6, cap10 e main.pdf) atualizado
+  para o OpenCode v2.5.0 e OpenCode Desktop, ilustrado com 8 screenshots reais em
+  manual/figuras/, compilado sem erros nem referências indefinidas (88 páginas), README.md
+  e CHANGELOG.md (v0.10.36) sincronizados — verificado via kata --verify-task (./audit.sh
+  --quiet, compilação do manual e coverage 100%).
+kata_version: 0.18.0
+fit:
+  trivial: false
+  route: code-loop
+  reason: Iniciada como plan-first para diagnosticar opencode v2.5.0, OpenCode Desktop
+    e viabilidade de screenshots; após aprovação explícita do plano pelo usuário ('Sim,
+    aprovo o plano'), avançou para code-loop completo.
+  answered: true
+  skipped: false
+think:
+  problem: Atualizar o Manual AvalIA (manual/*.tex e manual/main.pdf) para o OpenCode
+    v2.5.0 — abrangendo CLI/TUI, OpenCode Desktop (cap5-desktop.tex), subcomandos/flags,
+    comportamento de seleção de skills e catálogo de modelos gratuitos — e adicionar
+    screenshots reais de usos do OpenCode (TUI/CLI com skills/subagentes e Desktop/Web
+    UI) em manual/figuras/, recompilando o PDF sem erros e sincronizando README.md
+    (páginas) e CHANGELOG.md.
+  assumptions:
+  - O binário opencode v2.5.0 instalado localmente é a fonte da verdade para CLI/TUI,
+    subcomandos, flags e opencode models; para o OpenCode Desktop (cap5-desktop.tex),
+    verificar instalação local e documentação oficial
+  - Os screenshots são capturas reais do opencode v2.5.0 em execução neste repositório,
+    salvos em PNG de alta resolução em manual/figuras/ e versionados no git
+  - Nenhuma das 62 skills/*/SKILL.md nem os 6 agents/*.md são alterados nesta task
+    — escopo restrito a manual/, README.md e CHANGELOG.md
+  - Os 3 gates de .kata/config.yaml (./audit.sh --quiet, compilação do manual sem
+    erros e coverage = 100%) permanecem obrigatórios, com 0 citações/referências indefinidas
+  - Novos modelos gratuitos sem benchmark verificável entram no Cap. 6 com a ressalva
+    honesta de validação prévia pelo docente
+  alternatives:
+  - 'alt A: atualizar apenas versão em main.tex e lista de modelos em cap6 sem revisar
+    cap4/cap5-desktop/cap10 nem adicionar screenshots — descartado: deixa comandos/Desktop
+    defasados e não atende o pedido de screenshots'
+  - 'alt B: inserir mockups sintéticos (ASCII/TikZ ou imagens geradas) em vez de capturas
+    reais — descartado: não mostra a interface real do OpenCode v2.5.0 e pode confundir
+    iniciantes'
+  - 'alt C: auditar todos os capítulos que citam OpenCode (main.tex, cap4, cap5-desktop,
+    cap6, cap10) contra opencode v2.5.0 real + OpenCode Desktop, gerar 8 screenshots
+    reais em manual/figuras/, recompilar manual/main.pdf e sincronizar README.md/CHANGELOG.md
+    — escolhido: combina precisão verificada e ilustrações autênticas'
+  unknowns: |
+    RESOLVIDO via investigação e observação direta:
+    1. OpenCode v2.5.0 real: `/ia-educacao-` na TUI mostra 'No matching commands'; tanto skills (`@ia-educacao-*`, badge `skill`) quanto subagentes (`@planejador-pedagogico`, badge `agent`) são acionados com `@`, enquanto `/` fica reservado a comandos internos (`/models`, `/connect`, `/mcps`, `/update`).
+    2. Catálogo gratuito (`opencode models` na v2.5.0): saíram 6 modelos da v2.2.6; permanecem 4 (`mimo-v2.6-flash-free`, `nemotron-3.5-lightning-free`, `nemotron-3.5-super-vl-free`, `iceman-free`); entraram 7 novos em `opencode/` + 3 em `opencode-go/`.
+    3. OpenCode Desktop instalado em `/opt/OpenCode/ai.opencode.desktop` e interface gráfica v2.5.0 capturada em português via `opencode serve` (compartilhada entre Desktop App e Web UI).
+    4. 8 screenshots reais gerados, inspecionados visualmente e incorporados aos Capítulos 4, 5, 6 e 10.
+    5. Reexecução prática dos 5 cenários STHEM em opencode v2.5.0 (limite 45s): confirmou seleção não determinística (Technology carregou aias-consultant + ia-educacao-avaliacao-projeto; Mathematics carregou ia-educacao-mcq; Engineering carregou skill externa; Humanities tentou carregar subagente como skill; Science não acionou skill no prazo) e reforçou a recomendação de citação explícita com @slug.
+  answered: true
+  skipped: false
+simplify:
+  minimum_code: true
+  no_single_use_abstractions: true
+  no_speculative_config: true
+  notes: Edições restritas aos 5 arquivos .tex afetados (main, cap4, cap5-desktop,
+    cap6, cap10), 8 PNGs reais em manual/figuras/, manual/main.pdf recompilado, README.md
+    (páginas) e CHANGELOG.md (v0.10.36). Script auxiliar ansi2png.py mantido fora
+    do repositório (em scratch/).
+  answered: true
+  skipped: false
+intent:
+  code_does: Manual AvalIA estava revisado para OpenCode v2.2.6 (80 páginas, zero
+    screenshots do OpenCode, catálogo gratuito com 6 modelos descontinuados, invocação
+    de skills documentada como /slug em vez de @slug na TUI v2.5.0, e OpenCode Desktop
+    descrito em 1 parágrafo como beta).
+  check_expects: .kata/config.yaml exige ./audit.sh --quiet (lint), compilação limpa
+    do manual LaTeX em cópia temporária (test) e coverage 100% das 62 skills em manual/*.tex.
+  spec_says: 'Autoridade do domínio docs (usuário > fonte técnica real > doc antiga):
+    usuário aprovou a atualização para OpenCode v2.5.0 incluindo OpenCode Desktop
+    e 5+ screenshots reais; os comandos, modelos e comportamento de TUI/Desktop devem
+    refletir exatamente o opencode v2.5.0 observado.'
+  all_agree: false
+  conflict_resolution: Manual atualizado para refletir o opencode v2.5.0 real observado
+    (versão, opencode auth, invocação @slug na TUI/Desktop, catálogo gratuito de 11
+    modelos em opencode/, seção dedicada ao OpenCode Desktop e 8 screenshots reais)
+    e README.md atualizado para 88 páginas.
+  answered: true
+  skipped: false
+surgical:
+  files:
+  - path: CHANGELOG.md
+    necessary: true
+  - path: README.md
+    necessary: true
+  - path: manual/main.tex
+    necessary: true
+  - path: manual/cap4-instalacao.tex
+    necessary: true
+  - path: manual/cap5-desktop.tex
+    necessary: true
+  - path: manual/cap6-modelos-gratuitos.tex
+    necessary: true
+  - path: manual/cap10-casos-de-uso.tex
+    necessary: true
+  - path: manual/main.pdf
+    necessary: true
+  - path: manual/figuras/opencode-instalacao-info.png
+    necessary: true
+  - path: manual/figuras/opencode-tui-inicial.png
+    necessary: true
+  - path: manual/figuras/opencode-tui-skills.png
+    necessary: true
+  - path: manual/figuras/opencode-tui-commands.png
+    necessary: true
+  - path: manual/figuras/opencode-desktop-interface.png
+    necessary: true
+  - path: manual/figuras/opencode-tui-models.png
+    necessary: true
+  - path: manual/figuras/opencode-tui-subagentes.png
+    necessary: true
+  - path: manual/figuras/opencode-caso-uso-execucao.png
+    necessary: true
+  removed_imports_clean: true
+  answered: true
+  skipped: false
+verify:
+  ruff_clean: true
+  tests_pass: true
+  coverage_pct: 100.0
+  coverage_pass: true
+  success_criteria_met: true
+  attempts: 0
+  hand_back: false
+  gate_used: 100.0
+  commands:
+    lint: ./audit.sh --quiet
+    test: 'bash -c t=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh
+      > /dev/null 2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA
+      na compilacao do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm
+      -rf "$t"'
+    coverage: bash -c tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do
+      grep -rqF -- "$(basename "$d")" manual/*.tex && cov=$((cov+1)); done; printf
+      "TOTAL %d %d %d%%\n" "$tot" "$((tot-cov))" "$((cov*100/tot))"
+  command_argv:
+    lint:
+    - ./audit.sh
+    - --quiet
+    test:
+    - bash
+    - -c
+    - 't=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh > /dev/null
+      2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA na compilacao
+      do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm -rf "$t"'
+    coverage:
+    - bash
+    - -c
+    - tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do grep -rqF -- "$(basename
+      "$d")" manual/*.tex && cov=$((cov+1)); done; printf "TOTAL %d %d %d%%\n" "$tot"
+      "$((tot-cov))" "$((cov*100/tot))"
+  started_at: '2026-12-10T14:31:45+00:00'
+  ran_at: '2026-12-10T14:31:53+00:00'
+  coverage_pattern_used: ^TOTAL[^\S\n]+(?:[^\n]*[ \t])?([+-]?\d+(?:\.\d+)?)%[ \t]*\r?$
+auth:
+  action_taken: false
+  authorized: false
+  action: ''
+  quote: ''
+pending:
+  action: Commitar a atualização do manual (v0.10.36) e rodar kata --stamp revisao-manual-opencode-v2-5
+    após o commit
+  documented: true
+twins:
+  searched: true
+  pattern: v2\.2\.6|2\.2\.6 em manual/*.tex
+  result: 1 contradição residual encontrada e corrigida em manual/cap10-casos-de-uso.tex:227
+    ('esta edição do manual está revisada para o OpenCode v2.2.6'); demais menções
+    a v2.2.6 em cap10 referem-se apenas ao registro histórico da reexecução de novembro
+    de 2026.
+  defect_fixed: true
+  matches_count: 1
+  files_count: 1
+  fix_applied: true
+preflight:
+  skills_missing: []
+artifact:
+  intent_owed: true
+  intent_present: true
+  auth_owed: false
+  auth_present: true
+  pending_owed: true
+  pending_present: true
+  twins_owed: true
+  twins_present: true
+base_commit: d1425da6f389564e7a280a619576f10142423a05
+approved_commit: d1425da57ba0ee3ad2aa4249cf5ec828cc0d5755

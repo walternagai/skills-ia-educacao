@@ -155,18 +155,20 @@ Para confirmar se o execut{\'a}vel est{\'a} operando corretamente, consulte a ve
 \begin{lstlisting}[language=bash]
 opencode --version
 \end{lstlisting}
-A sa{\'i}da dever{\'a} exibir o n{\'u}mero da vers{\~a}o instalada (por exemplo, \texttt{2.2.6}).
+A sa{\'i}da dever{\'a} exibir o n{\'u}mero da vers{\~a}o instalada (por exemplo, \texttt{opencode v2.5.0}).
 
 \section{Configura{\c c}{\~a}o de Provedores e Modelos de IA}
 
-Na vers{\~a}o atual do OpenCode, a configura{\c c}{\~a}o inicial de credenciais ocorre dentro da interface interativa. Inicie o programa e use o comando \texttt{/connect}; depois, use \texttt{/models} para conferir e selecionar os modelos dispon{\'i}veis:
+Na vers{\~a}o atual do OpenCode (\texttt{v2.5.0}), a configura{\c c}{\~a}o de credenciais pode ser feita tanto dentro da interface interativa (\texttt{/connect}, seguido de \texttt{/models} ou \texttt{Ctrl+X M}) quanto diretamente pela linha de comando com o subcomando \texttt{opencode auth} (\texttt{login}, \texttt{list}, \texttt{switch} e \texttt{logout}):
 
-\begin{lstlisting}[language=bash, caption={Configurando um provedor na interface do OpenCode}]
+\begin{lstlisting}[language=bash, caption={Configurando provedores na TUI ou via CLI (OpenCode v2.5.0)}]
+# Opcao 1: pela interface interativa (TUI)
 opencode
+# Dentro da TUI: /connect  |  /models (ou Ctrl+X M)
 
-# Dentro da TUI:
-/connect
-/models
+# Opcao 2: gerenciamento de credenciais pelo terminal
+opencode auth login
+opencode auth list
 \end{lstlisting}
 
 O fluxo de autentica{\c c}{\~a}o varia conforme o provedor: alguns abrem uma p{\'a}gina de login, outros solicitam uma chave de API. Nunca cole uma chave em um arquivo versionado, em um prompt ou em um material entregue aos estudantes. Para verificar os provedores e modelos dispon{\'i}veis, consulte o menu exibido pelo pr{\'o}prio OpenCode, pois o cat{\'a}logo muda com o tempo:
@@ -275,7 +277,14 @@ O reposit{\'o}rio prov{\^e} esse relat{\'o}rio pelo script \texttt{info-skills},
 .\info-skills.bat --all --verbose
 \end{lstlisting}
 
-Antes da instala{\c c}{\~a}o, o par \texttt{doctor-skills.sh}/\texttt{doctor-skills.bat} averigua os pr{\'e}-requisitos do computador (bash, curl, git, node 18 ou superior, npm e os CLIs alvo); a flag \texttt{-{}-fix} instala os CLIs ausentes via \texttt{npm} quando poss{\'i}vel (ex.: \texttt{./doctor-skills.sh --all -{}-fix}).
+Antes da instala{\c c}{\~a}o, o par \texttt{doctor-skills.sh}/\texttt{doctor-skills.bat} averigua os pr{\'e}-requisitos do computador (bash, curl, git, node 18 ou superior, npm e os CLIs alvo); a flag \texttt{-{}-fix} instala os CLIs ausentes via \texttt{npm} quando poss{\'i}vel (ex.: \texttt{./doctor-skills.sh --all -{}-fix}). A Figura~\ref{fig:opencode-instalacao-info} ilustra a confer{\^e}ncia bem-sucedida da vers{\~a}o e do acervo completo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/opencode-instalacao-info.png}
+  \caption{Sa{\'i}da real de \texttt{opencode -{}-version} e \texttt{./info-skills.sh -{}-opencode} confirmando o OpenCode v2.5.0, as 62 skills e os 6 subagentes instalados.}
+  \label{fig:opencode-instalacao-info}
+\end{figure}
 
 \subsection{Disponibilizando os Subagentes}
 
@@ -307,7 +316,30 @@ Basta digitar o comando no terminal dentro do diret{\'o}rio do seu projeto acad{
 opencode
 \end{lstlisting}
 
-Uma interface limpa e intuitiva ser{\'a} renderizada no terminal, permitindo enviar mensagens, aprovar a{\c c}{\~o}es de leitura/escrita e selecionar o modelo desejado em tempo real. Dentro da interface, as skills s{\~a}o invocadas por meio da barra inicial: por exemplo, digite \texttt{/ia-educacao-rubrica} ou \texttt{/aias-consultant} e pressione Enter para acionar a skill desejada.
+Uma interface limpa e intuitiva ser{\'a} renderizada no terminal (Figura~\ref{fig:opencode-tui-inicial}), exibindo o agente ativo (\texttt{Build} ou \texttt{Plan}, altern{\'a}veis com \texttt{Shift+Tab}), o modelo selecionado, o diret{\'o}rio de trabalho e a paleta de comandos (\texttt{Ctrl+P}, Figura~\ref{fig:opencode-tui-commands}).
+
+No \textbf{OpenCode v2.5.0}, a barra (\texttt{/}) {\'e} reservada aos comandos internos do aplicativo (como \texttt{/models}, \texttt{/connect}, \texttt{/mcps} e \texttt{/update}), enquanto o arroba (\texttt{@}) aciona o seletor unificado de contexto, listando tanto as \textbf{skills} do acervo (ex.: \texttt{@ia-educacao-rubrica}, identificadas pelo r{\'o}tulo \texttt{skill} -- Figura~\ref{fig:opencode-tui-skills}) quanto os \textbf{subagentes} (ex.: \texttt{@planejador-pedagogico}, r{\'o}tulo \texttt{agent}) e arquivos do projeto. Em outros CLIs compat{\'i}veis com \emph{Agent Skills} (como o Claude Code), o prefixo \texttt{/slug} continua sendo o padr{\~a}o.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/opencode-tui-inicial.png}
+  \caption{Tela inicial da interface interativa (TUI) do OpenCode v2.5.0 aberta no reposit{\'o}rio do acervo AvalIA.}
+  \label{fig:opencode-tui-inicial}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/opencode-tui-skills.png}
+  \caption{Autocompletar de skills do acervo na TUI do OpenCode v2.5.0 ao digitar \texttt{@ia-educacao-}, com o indicador \texttt{skill} {\`a} direita.}
+  \label{fig:opencode-tui-skills}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/opencode-tui-commands.png}
+  \caption{Paleta de comandos (\texttt{Ctrl+P}) no OpenCode v2.5.0, com atalhos para alternar sess{\~a}o (\texttt{Ctrl+X L}), modelo (\texttt{Ctrl+X M}) e visualizador de \emph{diff}.}
+  \label{fig:opencode-tui-commands}
+\end{figure}
 
 \subsection{Execu{\c c}{\~a}o Direta de Comandos (\emph{Headless Mode})}
 
