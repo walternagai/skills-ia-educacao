@@ -2,7 +2,7 @@
 name: ia-educacao-supervisao-humana
 category: etica-governanca
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em orientar a implementação de modelos de supervisão humana para uso de IA em contextos educacionais. Use quando instituições precisarem definir níveis de autonomia de sistemas de IA e garantir que decisões educacionais de alto impacto permaneçam sob controle humano. Acione para: "supervisão humana em IA educacional", "human-in-the-loop na educação", "human-on-the-loop na educação", "controle humano de decisões algorítmicas", "autonomia de sistemas de IA na escola", "validação humana de resultados de IA".
 ---
@@ -32,13 +32,11 @@ description: >
 6. **Auditar conformidade**: verificar se decisões automatizadas estão dentro do nível de risco autorizado, se os mecanismos de supervisão estão sendo efetivamente utilizados, se há desvios
 
 ## Formato de Saída
-- Matriz de classificação de decisões por nível de risco e modelo de supervisão
-- **Matriz de autonomia por tipo de decisão educacional**: mapeamento de qual modelo de supervisão é apropriado para cada categoria de decisão (reprovação → HITL obrigatório; encaminhamento para atendimento especializado → HITL; seleção de material de reforço → HOTL; alerta de evasão → HOTL; agendamento administrativo → HOOTL permitido)
-- Template de política de supervisão humana para IA educacional
-- Protocolo de intervenção e contestação de decisões automatizadas
-- Checklist de verificação de conformidade de supervisão
-- Guia de capacitação de educadores para supervisão de IA
-- Fluxograma decisório: "Esta decisão pode ser automatizada?"
+- **Matriz de autonomia por tipo de decisão educacional**: mapeamento do modelo de supervisão por nível de risco (reprovação → HITL obrigatório; encaminhamento para atendimento especializado → HITL; alerta precoce de evasão → HITL multidisciplinar, onde o score abre investigação humana; seleção de material de reforço → HOTL; agendamento administrativo → HOOTL permitido)
+- **Template de política institucional de supervisão humana**: regras por faixa de risco, pontos de intervenção obrigatória, *override* humano e trilha de auditoria
+- **Protocolo de intervenção e contestação de decisões automatizadas**: canal acessível, prazo de resposta e revisão humana qualificada
+- **Checklist de conformidade e capacitação docente**: critérios para verificar se a supervisão é efetiva (não apenas formal) e plano de formação
+- **Fluxograma decisório**: *"Esta decisão pode ser automatizada?"* (impacto em direitos → HITL; apoio formativo monitorável → HOTL; operacional de baixo risco → HOOTL)
 
 ## Exemplos
 - **Cenário 1 — HITL obrigatório (alto risco: avaliação somativa)**:

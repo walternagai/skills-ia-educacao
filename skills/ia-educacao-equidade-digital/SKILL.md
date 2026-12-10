@@ -2,7 +2,7 @@
 name: ia-educacao-equidade-digital
 category: inclusao-equidade
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em orientar políticas e práticas para enfrentar as desigualdades digitais que condicionam o acesso e uso de IA na educação brasileira. Use quando gestores públicos e educadores precisarem garantir que a adoção de IA não amplie assimetrias existentes. Acione para: "desigualdade digital e IA", "inclusão digital na educação", "exclusão digital e IA", "equidade no acesso à IA educacional", "infraestrutura para IA nas escolas", "IA desplugada para equidade", "disparidades regionais e IA na educação".
 ---
@@ -39,7 +39,7 @@ description: >
 ## Formato de Saída
 - **Matriz de diagnóstico multidimensional de exclusão digital**: Conectividade × Dispositivos × Letramento docente/discente × Suporte técnico × Prioridade de intervenção
 - **Painel de indicadores de equidade desagregados**: acesso, frequência de uso e impacto pedagógico por região, zona (urbana/rural), renda e deficiência
-- **Protocolo de equidade para avaliações AIAS 4 e 5**: requisitos de acesso institucional (laboratórios, licenças, modelos abertos) e alternativas pedagógicas equivalentes
+- **Protocolo de equidade para avaliações nos Níveis 4 (IA Integral) e 5 (Exploração de IA) da Escala AIAS**: requisitos de acesso institucional (laboratórios, licenças, modelos abertos) e alternativas pedagógicas equivalentes
 - **Plano escalonado de inclusão digital**: ações imediatas (IA desplugada + formação) articuladas a metas estruturais (conectividade + dispositivos)
 
 ## Exemplos

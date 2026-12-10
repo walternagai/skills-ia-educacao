@@ -5,6 +5,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.35] — 2026-12-10
+
+### Corrigido
+- **Ajustes corretivos das ressalvas do JUDGE Estágio 2 (`kata-advisor`):**
+  - `ia-educacao-supervisao-humana` (`1.11` → `1.12`): resolvida contradição interna entre *Formato de Saída* (`HOTL`) e *Exemplos* (`HITL`) para alerta precoce de evasão (unificado em `HITL multidisciplinar`, onde o score abre investigação humana) e *Formato de Saída* estruturado.
+  - `ia-educacao-superior` (`1.13` → `1.14`): expandidos nomes canônicos AIAS no *Formato de Saída* (TCC1 e TCC2) e estruturados os entregáveis.
+  - `ia-educacao-contratacao` (`1.14` → `1.15`): expandidos nomes canônicos AIAS no Cenário 3 e estruturado o *Formato de Saída*.
+  - `ia-educacao-equidade-digital` (`1.11` → `1.12`), `ia-educacao-governanca-dados` (`1.11` → `1.12`) e `ia-educacao-letramento-dados` (`1.12` → `1.13`): expandidas referências AIAS para os nomes canônicos completos.
+  - `ia-educacao-integridade-academica` (`1.11` → `1.12`) e `ia-educacao-impacto-algoritmico` (`1.10` → `1.11`): restaurados em *Formato de Saída* os entregáveis *Rubrica para avaliação de trabalhos com uso de IA* e *Protocolo de auditoria de algoritmos educacionais*.
+
+---
+
 ## [0.10.34] — 2026-12-10
 
 ### Alterado

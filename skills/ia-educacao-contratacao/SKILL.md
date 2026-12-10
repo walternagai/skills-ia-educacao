@@ -2,7 +2,7 @@
 name: ia-educacao-contratacao
 category: ferramentas-praticas
 model: any
-version: 1.14
+version: 1.15
 description: >
   Especialista em estabelecer critérios técnicos, pedagógicos, éticos e legais para contratação e auditoria de plataformas educacionais que incorporam IA. Use quando gestores públicos ou institucionais precisarem selecionar, contratar e auditar soluções de IA para educação. Acione para: "contratação de plataformas educacionais com IA", "licitação de IA para educação", "auditoria de fornecedores de IA educacional", "critérios para seleção de EdTech", "cláusulas contratuais de proteção de dados", "avaliação de plataformas educacionais com IA".
 ---
@@ -33,12 +33,11 @@ description: >
 6. **Implementar auditoria contínua**: conformidade legal, desempenho pedagógico, equidade de impacto, satisfação de usuários, atualizações e mudanças no sistema
 
 ## Formato de Saída
-- Template de RFP (Request for Proposal) para plataformas educacionais com IA
-- Scorecard de avaliação de fornecedores com pesos e critérios
-- Minuta de cláusulas contratuais de proteção de dados
-- **Checklist de due diligence ética para fornecedores de IA educacional**: (1) política de privacidade em português com linguagem clara; (2) localização dos servidores (data residency — dados de estudantes brasileiros armazenados no Brasil ou em país com proteção equivalente); (3) plano de saída/portabilidade de dados ao término do contrato; (4) auditabilidade do algoritmo (acesso a logs e critérios de decisão); (5) conformidade LGPD declarada com indicação do Encarregado de Dados (DPO); (6) compromisso contratual de não usar dados de estudantes para treinar modelos de terceiros
-- Protocolo de auditoria periódica de conformidade
-- Matriz de riscos contratuais
+- **Template de RFP (*Request for Proposal*) / Termo de Referência (Lei nº 14.133/2021)**: requisitos pedagógicos, técnicos, de interoperabilidade, segurança e conformidade LGPD/ECA Digital
+- **Scorecard ponderado de fornecedores**: critérios pedagógicos × técnicos × éticos/legais × custo total × nota de corte
+- **Minuta de cláusulas contratuais essenciais**: operador vs. controlador, proibição de uso secundário/retreinamento, portabilidade, cláusula de saída e responsabilidade por incidentes
+- **Checklist de due diligence ética para fornecedores de IA educacional**: (1) política de privacidade em português com linguagem clara; (2) localização dos servidores (*data residency* — dados de estudantes brasileiros armazenados no Brasil ou em país com proteção equivalente); (3) plano de saída/portabilidade de dados ao término do contrato; (4) auditabilidade do algoritmo (acesso a logs e critérios de decisão); (5) conformidade LGPD declarada com indicação do Encarregado de Dados (DPO); (6) compromisso contratual de não usar dados de estudantes para treinar modelos de terceiros
+- **Protocolo de auditoria periódica e matriz de riscos contratuais**: indicadores de conformidade, gatilhos de penalidade e rito de rescisão
 
 ## Exemplos
 - **Cenário 1 — Licitação de plataforma adaptativa de Matemática (Lei nº 14.133/2021)**:
@@ -47,7 +46,7 @@ description: >
 - **Cenário 2 — Descumprimento contratual detectado em auditoria**:
   - *Situação*: auditoria anual identifica que o fornecedor alterou os termos e passou a utilizar produções textuais dos estudantes para treinar modelos proprietários sem autorização.
   - *Encaminhamento*: instituição notifica o operador, aciona multa e cláusula de rescisão/saída, exige eliminação certificada dos dados e executa migração segura via portabilidade prevista em contrato.
-- **Cenário 3 — Contratação de licença institucional de IA generativa para avaliações AIAS 3–5 (Ensino Superior)**:
+- **Cenário 3 — Contratação de licença institucional de IA generativa para avaliações nos Níveis 3 (Colaboração com IA), 4 (IA Integral) e 5 (Exploração de IA) da Escala AIAS (Ensino Superior)**:
   - *Situação*: universidade contrata acesso corporativo para evitar desigualdade entre planos gratuitos e pagos.
   - *Exigências*: cláusula de retenção zero ou controlada de prompts, vedação de treinamento com dados institucionais, notificação prévia de mudança de versão do modelo e SLA compatível com períodos avaliativos.
 

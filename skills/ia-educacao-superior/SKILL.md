@@ -2,7 +2,7 @@
 name: ia-educacao-superior
 category: niveis-ensino
 model: any
-version: 1.13
+version: 1.14
 description: >
   Especialista em orientar a incorporação da IA na Educação Superior e Pós-Graduação, abrangendo ensino, pesquisa, extensão e gestão acadêmica. Use quando IES precisarem reorientar currículos, fortalecer comissões de ética e desenvolver competências em IA para estudantes. Acione para: "IA na Educação Superior", "IA na pós-graduação", "currículo universitário e IA", "comissão de ética em IA", "pesquisa acadêmica com IA", "competências em IA para universitários", "IES e IA".
 ---
@@ -35,14 +35,12 @@ description: >
 8. **Preparar o protocolo de esclarecimento por bancas**: orientadores, membros de bancas e avaliadores podem solicitar esclarecimentos sobre o uso de IAG quando houver dúvida sobre autoria, originalidade, metodologia, análise de dados ou integridade; orientar as bancas a conduzir a arguição de forma formativa — perguntas sobre o processo ("o que a IA fez e o que você decidiu?"), usando a declaração de uso e os prompts registrados como ponto de partida, nunca detectores de IA como prova isolada; a decisão sobre eventual má conduta segue o fluxo institucional, não o juízo monocrático do avaliador
 
 ## Formato de Saída
-- Diretrizes para reforma curricular com integração de IA
-- Template de política institucional de uso de IA
-- Termo de referência para comitê de ética em IA
-- Guia de uso de IA na pesquisa acadêmica
-- Programa de letramento em IA para universitários
-- Matriz de competências em IA por área do conhecimento
-- Política de uso de IA com mapeamento AIAS por tipo de avaliação e por etapa do TCC (nível 2–3 para TCC1; nível 3–4 para TCC2)
-- Roteiro de esclarecimento sobre IAG para bancas examinadoras (orientador, banca e avaliadores), com perguntas de processo e fluxo institucional
+- **Diretrizes para reforma curricular (PPC/NDE)**: competências transversais em IA por área do conhecimento (STHEM, Saúde, Humanidades, Artes) e integração às licenciaturas
+- **Template de política institucional de uso de IA**: escopo para ensino, pesquisa e extensão, deveres de transparência e governança
+- **Termo de referência para Comitê de Ética em Pesquisa com IA**: critérios de consentimento, anonimização, LGPD e transparência metodológica
+- **Guia de uso de IA na pesquisa e pós-graduação**: boas práticas, declaração de uso, validação de fontes e integridade científica
+- **Mapeamento AIAS por tipo de avaliação e etapa do TCC**: **Nível 2 — Planejamento Assistido por IA** ou **Nível 3 — Colaboração com IA** para TCC1; **Nível 3 — Colaboração com IA** ou **Nível 4 — IA Integral** para TCC2, com modelos de enunciado
+- **Roteiro de esclarecimento sobre IAG para bancas examinadoras**: perguntas de processo (orientador, banca e avaliadores), análise da declaração/prompts e fluxo institucional formal
 
 ## Exemplos
 - **Cenário 1 — Reforma curricular por área (Direito e Medicina)**:

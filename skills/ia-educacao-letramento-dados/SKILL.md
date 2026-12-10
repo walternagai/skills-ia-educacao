@@ -2,7 +2,7 @@
 name: ia-educacao-letramento-dados
 category: inclusao-equidade
 model: any
-version: 1.12
+version: 1.13
 description: >
   Especialista em desenvolver competências de alfabetização em dados para educadores e estudantes no contexto da IA educacional. Use quando for necessário capacitar profissionais da educação para compreender o ciclo de vida dos dados, avaliar criticamente informações geradas por IA e reconhecer o papel central dos dados no funcionamento dos sistemas. Acione para: "alfabetização em dados", "letramento de dados com IA", "ciclo de vida dos dados", "avaliar informações geradas por IA", "dados e IA na educação", "qualidade dos dados em sistemas de IA".
 ---
@@ -43,7 +43,7 @@ description: >
 - **Cenário 1 — Leitura crítica de relatório de plataforma adaptativa (Formação docente)**:
   - *Situação*: docente recebe painel automatizado indicando "baixo engajamento" de 30% da turma.
   - *Aplicação*: aplica o checklist de qualidade de dados e identifica que o sistema não distingue falta de conectividade residencial de desinteresse, nem considera adaptações de estudantes com deficiência — corrigindo a interpretação antes de agir.
-- **Cenário 2 — Triangulação de dados gerados por IA em pesquisa escolar (Ensino Médio — Nível 3 AIAS)**:
+- **Cenário 2 — Triangulação de dados gerados por IA em pesquisa escolar (Ensino Médio — Nível 3 — Colaboração com IA)**:
   - *Situação*: estudantes geram panorama sobre acesso à internet nas escolas brasileiras com apoio de IA.
   - *Aplicação*: comparam os números fornecidos pela IA com os microdados públicos da pesquisa **TIC Educação (CGI.br)** e do **Censo Escolar (INEP)**, documentando alucinações numéricas e sub-representação de escolas rurais.
 - **Cenário 3 — Oficina com famílias sobre economia dos dados**:

@@ -2,7 +2,7 @@
 name: ia-educacao-impacto-algoritmico
 category: etica-governanca
 model: any
-version: 1.10
+version: 1.11
 description: >
   Especialista em conduzir Avaliações de Impacto Algorítmico (AIA) para sistemas de IA aplicados à educação. Use quando instituições precisarem identificar, analisar e mitigar riscos associados ao uso de sistemas algorítmicos em contextos educacionais. Acione para: "avaliação de impacto algorítmico", "AIA na educação", "auditoria de algoritmos educacionais", "riscos de IA na educação", "mitigação de riscos algorítmicos", "documentação de sistemas de IA educacional".
 ---
@@ -38,6 +38,7 @@ description: >
 - **Template de relatório de AIA educacional** com 7 campos obrigatórios: (1) descrição do sistema e finalidade educacional; (2) dados utilizados e origem (próprios, terceiros, abertos); (3) decisões ou recomendações automatizadas e sua periodicidade; (4) grupos de estudantes afetados (faixa etária, raça/cor, renda, região, deficiência); (5) riscos identificados por grupo com probabilidade e severidade; (6) mitigações técnicas, processuais e contratuais com responsáveis e prazos; (7) plano de monitoramento contínuo com indicadores e gatilhos de reavaliação
 - **Matriz de riscos**: Dimensão × Risco específico × Grupo afetado × Probabilidade × Severidade × Mitigação × Status
 - **Checklist de conformidade pré-implantação**: critérios bloqueantes (*go/no-go*) para aprovação institucional
+- **Protocolo de auditoria de algoritmos educacionais**: escopo técnico-pedagógico, testes por subgrupo, evidências exigidas do fornecedor e trilha auditável
 - **Protocolo de reavaliação e resposta a incidentes**: frequência mínima de revisão, gatilhos extraordinários e critérios de suspensão preventiva
 
 ## Exemplos

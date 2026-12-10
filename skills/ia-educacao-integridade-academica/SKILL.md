@@ -2,7 +2,7 @@
 name: ia-educacao-integridade-academica
 category: etica-governanca
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em orientar instituições educacionais sobre integridade acadêmica na era da IA generativa. Use quando for necessário estabelecer diretrizes para uso ético de IA em trabalhos acadêmicos, prevenir plágio, proteger direitos autorais e redefinir práticas de avaliação. Acione para: "plágio com IA", "integridade acadêmica e IA", "direitos autorais na IA generativa", "política de uso de IA para estudantes", "citação de IA em trabalhos", "autoria e IA na educação".
 ---
@@ -42,6 +42,7 @@ description: >
 - **Modelo de política institucional de uso de IA (editável)**: escopo, tabela de usos permitidos/restritos/vedados por nível AIAS, deveres de transparência, rito formativo e sanções proporcionais
 - **Modelo pronto de declaração de uso de IAG** (seção de abertura *"Uso de Inteligência Artificial Generativa"*): campos obrigatórios para ferramenta/versão, finalidade, extensão do uso, tipo de contribuição, etapas de validação humana e localização dos prompts (nota de rodapé ou Apêndice)
 - **Guia de citação de IA nos formatos ABNT (provisório) e APA** com exemplos comentados
+- **Rubrica para avaliação de trabalhos com uso de IA**: critérios de contribuição intelectual, validação de fontes primárias, transparência da declaração e conformidade com o nível AIAS autorizado
 - **Fluxograma decisório**: *"Este uso de IA é aceitável?"* (checando nível AIAS autorizado → autoria intelectual → privacidade de dados → declaração explícita)
 - **Checklist do(a) autor(a) pré-submissão**: uso declarado e descrito; informações, referências e dados conferidos em fontes primárias; nenhum dado sensível, sigiloso ou pessoal inserido em ferramentas de IAG; conformidade com as normas da instituição, revista, evento ou programa
 

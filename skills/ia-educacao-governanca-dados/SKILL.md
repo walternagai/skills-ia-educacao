@@ -2,7 +2,7 @@
 name: ia-educacao-governanca-dados
 category: etica-governanca
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em estruturar políticas de governança de dados para uso de IA em contextos educacionais, em conformidade com a LGPD e o ECA Digital. Use quando instituições educacionais precisarem estabelecer regras claras para coleta, uso, armazenamento e proteção de dados de estudantes e educadores. Acione para: "governança de dados educacionais", "LGPD na educação com IA", "proteção de dados de estudantes", "política de dados para IA educacional", "consentimento informado na educação", "ECA Digital e proteção de dados".
 ---
@@ -35,7 +35,7 @@ description: >
 9. **Alinhar política de dados à Escala AIAS** — nos Níveis 3, 4 e 5, estudantes interagem com ferramentas de IA generativa externas à instituição; verificar conformidade LGPD de cada ferramenta antes de incluí-la em avaliações; não exigir que estudantes criem contas em plataformas sem verificação de conformidade; preferir ferramentas institucionais ou com contratos de proteção de dados firmados com a instituição
 
 ## Formato de Saída
-- **Template de política de governança de dados educacionais**: inventário de sistemas, bases legais (LGPD), retenção/descarte, segurança e governança de ferramentas em Níveis 3–5 AIAS
+- **Template de política de governança de dados educacionais**: inventário de sistemas, bases legais (LGPD), retenção/descarte, segurança e governança de ferramentas nos **Níveis 3 (Colaboração com IA), 4 (IA Integral) e 5 (Exploração de IA)** da Escala AIAS
 - **Matriz RACI de proteção de dados**: Controlador (instituição) × Operador (fornecedor) × Encarregado (DPO) × Docentes × Famílias/Titulares
 - **Estrutura de RIPD (Art. 38 LGPD)**: sistema, finalidade, categorias de dados (incluindo menores), riscos mapeados, salvaguardas e parecer do DPO
 - **Modelo de termo de consentimento informado** (responsáveis de menores e maiores de idade) em linguagem simples
