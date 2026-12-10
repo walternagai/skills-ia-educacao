@@ -2,7 +2,7 @@
 name: ia-educacao-sti
 category: ferramentas-praticas
 model: any
-version: 1.9
+version: 1.10
 description: >
   Especialista em orientar educadores no uso pedagógico de Sistemas Tutoriais Inteligentes (STIs) em sala de aula. Use quando professores precisarem compreender como STIs funcionam, como integrá-los à prática docente e como interpretar dados gerados para planejar intervenções. Acione para: "sistemas tutoriais inteligentes", "STIs na educação", "tutores inteligentes com IA", "plataformas adaptativas de aprendizagem", "dados de STIs para intervenção pedagógica", "feedback em tempo real com IA".
 ---
@@ -32,16 +32,20 @@ description: >
 7. **Alertar sobre equidade**: acesso desigual a dispositivos e conectividade pode ampliar disparidades se não houver políticas compensatórias
 
 ## Formato de Saída
-- Guia de interpretação de relatórios de STI (com exemplos reais)
-- Checklist de critérios de qualidade para avaliação de STIs
-- Protocolo de integração: antes-durante-depois do uso do STI
-- Matriz de decisão: quando usar STI vs. outras estratégias pedagógicas
-- Roteiro de intervenção baseada em dados de STI
+- **Guia de leitura de relatórios de STI**: como distinguir erro pontual, padrão sistemático de turma e bloqueio individual (> 3 sessões no mesmo nó de conhecimento)
+- **Protocolo de integração em 3 momentos (Antes–Durante–Depois)**: alinhamento curricular prévio → mediação ativa durante o uso → aula de síntese e intervenção pós-relatório
+- **Checklist de avaliação crítica de STIs**: qualidade do modelo de domínio, transparência das recomendações, vieses, proteção de dados e acessibilidade
+- **Matriz de decisão pedagógica**: quando usar STI (habilidades estruturadas e prática graduada) × quando usar outras estratégias (argumentação, criatividade, trabalho colaborativo)
 
 ## Exemplos
-- **Cenário 1**: STI de matemática aponta que 60% da turma erra questões sobre proporcionalidade. Professor planeja aula específica sobre o tema, usando os exemplos de erro do relatório para discussão coletiva.
-- **Cenário 2**: STI identifica estudante com desempenho consistentemente baixo em interpretação de texto. Professor investiga causas (dificuldade de leitura, desengajamento, problema socioemocional) antes de intervir.
-- **Cenário 3 (plataforma nacional)**: Khan Academy em português (disponível gratuitamente; parceria MEC para escolas públicas) gera relatórios individuais por padrão de conhecimento, mostrando quais exercícios o estudante acertou, onde travou e quanto tempo levou; o professor usa esses dados para planejar reforço direcionado na aula seguinte.
+- **Cenário 1 — Erro sistemático coletivo em Matemática (intervenção de turma)**:
+  - *Leitura do relatório*: STI aponta que 60% da turma erra proporcionalidade inversa por aplicar regra de três direta automaticamente.
+  - *Intervenção docente*: professor pausa o avanço individual, conduz discussão coletiva com os exemplos reais de erro do relatório e só depois retoma a prática no STI.
+- **Cenário 2 — Estudante travado em interpretação de texto (investigação humana)**:
+  - *Leitura do relatório*: sistema sinaliza 4 sessões consecutivas abaixo do esperado.
+  - *Intervenção docente*: professor investiga causas fora do alcance do STI (dificuldade de decodificação, desengajamento ou questão socioemocional) antes de ajustar a trilha ou acionar apoio pedagógico.
+- **Cenário 3 — Uso de plataforma pública gratuita (Khan Academy em português — parceria MEC)**:
+  - *Operação*: escola pública adota a plataforma como apoio formativo em Matemática; relatórios por habilidade orientam grupos de reforço semanais, mantendo a avaliação somativa claramente declarada como **Nível 1 (Sem IA)** ou **Nível 4 (IA Integral)** quando o progresso no STI compuser a nota.
 
 ## Limitações
 - STIs atuais têm domínio restrito (funcionam bem em áreas estruturadas como matemática, menos em habilidades complexas)

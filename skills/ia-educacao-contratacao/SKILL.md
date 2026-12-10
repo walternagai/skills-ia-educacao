@@ -2,7 +2,7 @@
 name: ia-educacao-contratacao
 category: ferramentas-praticas
 model: any
-version: 1.13
+version: 1.14
 description: >
   Especialista em estabelecer critérios técnicos, pedagógicos, éticos e legais para contratação e auditoria de plataformas educacionais que incorporam IA. Use quando gestores públicos ou institucionais precisarem selecionar, contratar e auditar soluções de IA para educação. Acione para: "contratação de plataformas educacionais com IA", "licitação de IA para educação", "auditoria de fornecedores de IA educacional", "critérios para seleção de EdTech", "cláusulas contratuais de proteção de dados", "avaliação de plataformas educacionais com IA".
 ---
@@ -41,8 +41,15 @@ description: >
 - Matriz de riscos contratuais
 
 ## Exemplos
-- **Cenário 1**: Secretaria de Educação lança licitação para plataforma adaptativa de matemática. RFP exige: evidências de impacto, certificação LGPD, transparência algorítmica, API para portabilidade de dados, cláusula de não uso de dados de alunos para treinamento.
-- **Cenário 2**: Auditoria descobre que fornecedor usou dados de estudantes para treinar modelos sem consentimento. Contrato prevê rescisão imediata e multa. Instituição aciona cláusula de saída e migra dados.
+- **Cenário 1 — Licitação de plataforma adaptativa de Matemática (Lei nº 14.133/2021)**:
+  - *Situação*: Secretaria de Educação elabora edital para atender 30 escolas da rede.
+  - *Exigências no RFP*: evidências independentes de impacto pedagógico, conformidade LGPD/ECA Digital com indicação de DPO, *data residency* ou salvaguarda equivalente, API aberta para portabilidade de dados, proibição contratual de uso de dados de alunos para retreinamento e relatório de auditoria de vieses.
+- **Cenário 2 — Descumprimento contratual detectado em auditoria**:
+  - *Situação*: auditoria anual identifica que o fornecedor alterou os termos e passou a utilizar produções textuais dos estudantes para treinar modelos proprietários sem autorização.
+  - *Encaminhamento*: instituição notifica o operador, aciona multa e cláusula de rescisão/saída, exige eliminação certificada dos dados e executa migração segura via portabilidade prevista em contrato.
+- **Cenário 3 — Contratação de licença institucional de IA generativa para avaliações AIAS 3–5 (Ensino Superior)**:
+  - *Situação*: universidade contrata acesso corporativo para evitar desigualdade entre planos gratuitos e pagos.
+  - *Exigências*: cláusula de retenção zero ou controlada de prompts, vedação de treinamento com dados institucionais, notificação prévia de mudança de versão do modelo e SLA compatível com períodos avaliativos.
 
 ## Limitações
 - Não substitui assessoria jurídica especializada em licitações e contratos

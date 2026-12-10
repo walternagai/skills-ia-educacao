@@ -5,6 +5,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ---
 
+## [0.10.34] — 2026-12-10
+
+### Alterado
+- **Enriquecimento das 23 skills restantes da Geração 1 (Lote P2)** — *Formato de Saída* acionável, 3 cenários detalhados em *Exemplos* e incrementos minor de `version` em todas:
+  - **Níveis de ensino (5):** `ia-educacao-infantil` (`1.6` → `1.7`), `ia-educacao-basica` (`1.7` → `1.8`), `ia-educacao-ensino-medio` (`1.9` → `1.10`, nomes canônicos AIAS), `ia-educacao-profissional-tecnologica` (`1.9` → `1.10`) e `ia-educacao-superior` (`1.12` → `1.13`, nomes canônicos AIAS no TCC).
+  - **Ética e governança (5):** `ia-educacao-etica` (`1.12` → `1.13`), `ia-educacao-governanca-dados` (`1.10` → `1.11`), `ia-educacao-seguranca-digital` (`1.9` → `1.10`), `ia-educacao-supervisao-humana` (`1.10` → `1.11`, nomes canônicos AIAS) e `ia-educacao-transparencia-explicabilidade` (`1.9` → `1.10`).
+  - **Inclusão e equidade (4):** `ia-educacao-acessibilidade-inclusao` (`1.11` → `1.12`), `ia-educacao-equidade-digital` (`1.10` → `1.11`, corrigido typo regional `Norte/Sul/.../Sul` → `Norte/Nordeste/Centro-Oeste/Sudeste/Sul`), `ia-educacao-letramento-dados` (`1.11` → `1.12`) e `ia-educacao-permanencia` (`1.8` → `1.9`).
+  - **Formação docente (2):** `ia-educacao-aprendizagem-ativa` (`1.11` → `1.12`, nomes canônicos AIAS) e `ia-educacao-formacao-inicial-docente` (`1.14` → `1.15`).
+  - **Ferramentas e práticas (7):** `ia-educacao-contratacao` (`1.13` → `1.14`), `ia-educacao-ecossistema-inovacao` (`1.13` → `1.14`), `ia-educacao-gestao` (`1.10` → `1.11`), `ia-educacao-ia-desplugada` (`1.9` → `1.10`), `ia-educacao-personalizacao` (`1.10` → `1.11`), `ia-educacao-sandbox` (`1.8` → `1.9`) e `ia-educacao-sti` (`1.9` → `1.10`).
+
+---
+
 ## [0.10.33] — 2026-12-10
 
 ### Alterado

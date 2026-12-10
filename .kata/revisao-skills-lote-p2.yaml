@@ -1,0 +1,187 @@
+schema_version: 1
+task: revisao-skills-lote-p2
+status: approved
+domain: docs
+done: Enriquecer as 23 skills restantes da Geração 1 (Lote P2) com Formato de Saída
+  acionável, 3 cenários concretos em Exemplos, correção de nomes canônicos AIAS e
+  typo regional, incrementando version (minor) e registrando em CHANGELOG.md — verificado
+  via kata --verify-task (./audit.sh --quiet, compilação do manual e coverage 100%)
+  e zero skills com ex_L <= 4.
+kata_version: 0.18.0
+fit:
+  trivial: false
+  route: code-loop
+  reason: 'Lote P2 derivado do plano aprovado em revisao-skills-e-documentacao: enriquecimento
+    cirúrgico das 23 skills enxutas restantes (ex_L <= 4) em 4 sublotes por categoria,
+    com escopo fechado e autorização explícita do usuário (''Depois, prossiga para
+    o Lote P2.'').'
+  answered: true
+  skipped: false
+think:
+  problem: As 23 skills restantes da Geração 1 (5 niveis-ensino, 5 etica-governanca,
+    4 inclusao-equidade, 2 formacao-docente, 7 ferramentas-praticas) apresentavam
+    seções Formato de Saída e Exemplos enxutas (2-3 linhas de exemplos), nomes AIAS
+    abreviados em 4 delas e um typo regional em ia-educacao-equidade-digital ('Norte/Sul/Centro-Oeste/Sudeste/Sul').
+  assumptions:
+  - 'Preservar 100% a estrutura canônica (frontmatter com model: any, 8 seções na
+    ordem, slugs, dependências internas e referências ABNT)'
+  - Incrementar version (minor) em cada uma das 23 skills editadas e registrar o lote
+    em CHANGELOG.md (v0.10.34)
+  - Os três gates de .kata/config.yaml (./audit.sh --quiet, compilação do manual em
+    cópia temporária e coverage 100%) permanecem verdes
+  alternatives:
+  - 'alt A: alterar apenas os 2 arquivos com defeitos objetivos (equidade-digital
+    e nomes AIAS) — descartado: manteria a assimetria de maturidade nas 23 skills
+    que o usuário autorizou nivelar no Lote P2'
+  - 'alt B: enriquecer as 23 skills em 4 sublotes por categoria com foco em Formato
+    de Saída, Exemplos e ajustes pontuais de Workflow/AIAS — escolhido: fecha a assimetria
+    em todas as 62 skills sem reescrever referências nem quebrar dependências'
+  unknowns: |
+    RESOLVIDO via inspeção direta das 23 skills:
+    1. Lista exata das 23 skills com ex_L <= 4 mapeada por script Python: 5 niveis-ensino, 5 etica-governanca, 4 inclusao-equidade, 2 formacao-docente, 7 ferramentas-praticas.
+    2. Defeito pontual encontrado em ia-educacao-equidade-digital:27 ('Norte/Sul/Centro-Oeste/Sudeste/Sul' — faltava 'Nordeste').
+    3. Nomes AIAS abreviados ou sem forma canônica completa ajustados em ia-educacao-ensino-medio, ia-educacao-superior, ia-educacao-supervisao-humana e ia-educacao-aprendizagem-ativa.
+  answered: true
+  skipped: false
+simplify:
+  minimum_code: true
+  no_single_use_abstractions: true
+  no_speculative_config: true
+  notes: Edições restritas às 23 skills do Lote P2 + CHANGELOG.md, preservando frontmatter,
+    Dependências, Limitações e Referências sem alterações especulativas.
+  answered: true
+  skipped: false
+intent:
+  code_does: As 23 skills da Geração 1 tinham 63-85 linhas com 2-3 linhas de Exemplos,
+    nomes AIAS abreviados em 4 skills e typo regional em ia-educacao-equidade-digital:27.
+  check_expects: .kata/config.yaml exige ./audit.sh --quiet (lint), compilação do
+    manual em cópia temporária (test) e coverage 100% em manual/*.tex (62/62).
+  spec_says: Usuário autorizou explicitamente 'Depois, prossiga para o Lote P2.';
+    convenções do repo (CLAUDE.md/AGENTS.md/CONTRIBUTING.md) exigem 8 seções canônicas,
+    nomes AIAS canônicos, incremento minor de version e entrada em CHANGELOG.md.
+  all_agree: false
+  conflict_resolution: Corrigidos o typo regional ('Norte/Nordeste/Centro-Oeste/Sudeste/Sul')
+    e os nomes AIAS abreviados segundo a fonte canônica (CLAUDE.md), e niveladas as
+    23 skills conforme autorização do usuário.
+  answered: true
+  skipped: false
+surgical:
+  files:
+  - path: CHANGELOG.md
+    necessary: true
+  - path: skills/ia-educacao-infantil/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-basica/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-ensino-medio/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-profissional-tecnologica/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-superior/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-etica/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-governanca-dados/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-seguranca-digital/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-supervisao-humana/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-transparencia-explicabilidade/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-acessibilidade-inclusao/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-equidade-digital/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-letramento-dados/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-permanencia/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-aprendizagem-ativa/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-formacao-inicial-docente/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-contratacao/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-ecossistema-inovacao/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-gestao/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-ia-desplugada/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-personalizacao/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-sandbox/SKILL.md
+    necessary: true
+  - path: skills/ia-educacao-sti/SKILL.md
+    necessary: true
+  removed_imports_clean: true
+  answered: true
+  skipped: false
+verify:
+  ruff_clean: true
+  tests_pass: true
+  coverage_pct: 100.0
+  coverage_pass: true
+  success_criteria_met: true
+  attempts: 0
+  hand_back: false
+  gate_used: 100.0
+  commands:
+    lint: ./audit.sh --quiet
+    test: 'bash -c t=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh
+      > /dev/null 2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA
+      na compilacao do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm
+      -rf "$t"'
+    coverage: bash -c tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do
+      grep -rqF -- "$(basename "$d")" manual/*.tex && cov=$((cov+1)); done; printf
+      "TOTAL %d %d %d%%\n" "$tot" "$((tot-cov))" "$((cov*100/tot))"
+  command_argv:
+    lint:
+    - ./audit.sh
+    - --quiet
+    test:
+    - bash
+    - -c
+    - 't=$(mktemp -d); cp -a manual/. "$t"/; if (cd "$t" && ./compilar.sh > /dev/null
+      2>&1); then echo "manual compila: main.pdf OK"; else echo "FALHA na compilacao
+      do manual (rode: make -C manual)"; rm -rf "$t"; exit 1; fi; rm -rf "$t"'
+    coverage:
+    - bash
+    - -c
+    - tot=$(ls -d skills/*/ | wc -l); cov=0; for d in skills/*/; do grep -rqF -- "$(basename
+      "$d")" manual/*.tex && cov=$((cov+1)); done; printf "TOTAL %d %d %d%%\n" "$tot"
+      "$((tot-cov))" "$((cov*100/tot))"
+  started_at: '2026-12-10T13:27:45+00:00'
+  ran_at: '2026-12-10T13:27:54+00:00'
+  coverage_pattern_used: ^TOTAL[^\S\n]+(?:[^\n]*[ \t])?([+-]?\d+(?:\.\d+)?)%[ \t]*\r?$
+auth:
+  action_taken: false
+  authorized: false
+  action: ''
+  quote: ''
+pending:
+  action: Commitar o Lote P2 (v0.10.34) e rodar kata --stamp revisao-skills-lote-p2
+    após o commit
+  documented: true
+twins:
+  searched: true
+  pattern: Norte/Sul|skills com ex_L <= 4
+  result: 0 ocorrências de 'Norte/Sul' em skills/; 0 skills restantes com ex_L <=
+    4 entre as 62 skills
+  defect_fixed: true
+  matches_count: 0
+  files_count: 0
+  fix_applied: true
+preflight:
+  skills_missing: []
+artifact:
+  intent_owed: true
+  intent_present: true
+  auth_owed: false
+  auth_present: true
+  pending_owed: true
+  pending_present: true
+  twins_owed: true
+  twins_present: true
+base_commit: 79df2d07d262f712c7328a768e1722d5e387b37d

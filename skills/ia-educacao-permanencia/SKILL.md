@@ -2,7 +2,7 @@
 name: ia-educacao-permanencia
 category: inclusao-equidade
 model: any
-version: 1.8
+version: 1.9
 description: >
   Especialista em orientar instituições educacionais no uso de IA para prevenção de evasão e abandono escolar. Use quando gestores e equipes pedagógicas precisarem implementar sistemas de alerta antecipado baseados em análise de dados educacionais. Acione para: "prevenção de evasão com IA", "alerta precoce de abandono escolar", "permanência escolar com IA", "análise de dados para permanência", "sistemas de alerta na educação", "intervenção pedagógica preventiva com IA".
 ---
@@ -33,15 +33,22 @@ description: >
 7. **Alertar sobre estigmatização algorítmica**: sistemas mal calibrados tendem a gerar mais falsos positivos em estudantes de grupos vulneráveis (negros, pobres, moradores de zonas rurais) porque os dados históricos de evasão refletem desigualdades estruturais, não risco individual; o alerta da IA deve abrir investigação, não fixar rótulo — a equipe pedagógica investiga, contextualiza e decide a intervenção mais adequada
 
 ## Formato de Saída
-- Protocolo de implementação de sistema de alerta precoce
-- Matriz de indicadores de risco com pesos e limiares sugeridos
-- Template de plano de intervenção pedagógica
-- Checklist de salvaguardas éticas para sistemas de alerta
-- Fluxograma do processo: alerta → validação → decisão → intervenção → acompanhamento
+- **Protocolo de implantação de sistema de alerta precoce**: governança, bases legais (LGPD/ECA Digital), acesso restrito aos scores e revisão periódica de viés
+- **Matriz de indicadores de risco**: Indicador (frequência < 75% LDB, queda de rendimento, engajamento, contexto territorial) × Sinal de alerta × Verificação humana obrigatória × Intervenção sugerida
+- **Template de plano de intervenção individual e coletiva**: escuta acolhedora, apoio pedagógico, articulação familiar/rede de proteção e acompanhamento quinzenal
+- **Checklist antiestigmatização**: regras para impedir rotulagem de estudantes e auditar falsos positivos por raça, renda e zona rural
+- **Fluxograma operacional**: alerta automatizado → investigação humana contextualizada → decisão da equipe pedagógica → intervenção → monitoramento
 
 ## Exemplos
-- **Cenário 1**: Sistema aponta estudante do 9º ano com 15% de queda de notas e 3 faltas consecutivas. Equipe pedagógica investiga: descobrem problema familiar. Intervenção: acolhimento, flexibilização de prazos, contato com a família.
-- **Cenário 2**: Sistema sinaliza turma com alto índice de desengajamento em plataforma adaptativa. Professor ajusta estratégia pedagógica, introduz metodologia ativa e reengaja a turma.
+- **Cenário 1 — Alerta individual de risco no 9º ano (HITL + acolhimento)**:
+  - *Sinal*: sistema registra queda de 15% nas notas e 3 faltas consecutivas.
+  - *Ação humana*: orientação educacional conversa com o estudante e a família sem expor "score algorítmico", identifica dificuldade familiar temporária e organiza plano de acolhimento, flexibilização de entregas e acompanhamento com a rede local.
+- **Cenário 2 — Desengajamento coletivo em turma do Ensino Médio**:
+  - *Sinal*: painel aponta queda simultânea de participação em 60% da turma em determinado módulo.
+  - *Ação humana*: em vez de atribuir "risco individual" aos alunos, a coordenação e o docente diagnosticam desajuste didático, reformulam a unidade com metodologia ativa e reengajam a turma.
+- **Cenário 3 — Auditoria de falsos positivos em rede estadual**:
+  - *Sinal*: análise semestral revela que o modelo classifica desproporcionalmente estudantes de escolas rurais em "alto risco" por atraso no lançamento de frequência.
+  - *Ação humana*: recalibrar o modelo removendo variáveis distorcidas pela conectividade local e reforçar a regra de que nenhum alerta gera encaminhamento automático sem validação da escola.
 
 ## Limitações
 - Pode gerar falsos positivos (alerta sem necessidade real) ou falsos negativos (não detectar risco real)

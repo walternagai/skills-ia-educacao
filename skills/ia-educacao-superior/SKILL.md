@@ -2,7 +2,7 @@
 name: ia-educacao-superior
 category: niveis-ensino
 model: any
-version: 1.12
+version: 1.13
 description: >
   Especialista em orientar a incorporação da IA na Educação Superior e Pós-Graduação, abrangendo ensino, pesquisa, extensão e gestão acadêmica. Use quando IES precisarem reorientar currículos, fortalecer comissões de ética e desenvolver competências em IA para estudantes. Acione para: "IA na Educação Superior", "IA na pós-graduação", "currículo universitário e IA", "comissão de ética em IA", "pesquisa acadêmica com IA", "competências em IA para universitários", "IES e IA".
 ---
@@ -31,7 +31,7 @@ description: >
 4. **Integrar IA à pós-graduação**: ferramentas de pesquisa (análise de dados, revisão de literatura, redação), produção acadêmica, metodologia, ética na pesquisa com IA
 5. **Promover papel da IES** na formação de professores para a EB com IA — licenciaturas devem preparar para ensinar sobre IA e com IA
 6. **Estabelecer políticas institucionais** de uso ético e responsável de IA — diretrizes para estudantes, docentes e pesquisadores
-7. **Orientar sobre TCC e IA**: explicitar nível AIAS para cada etapa do TCC — TCC1 (plano de trabalho): nível 2–3 (planejamento assistido ou colaboração com IA); TCC2 (artigo/monografia + defesa): nível 3–4 conforme objetivos do projeto; a banca avalia critérios de problema/justificativa, fundamentação teórica, metodologia, desenvolvimento, resultados, conclusões, redação e defesa oral — o nível AIAS deve ser declarado no plano de ensino e no enunciado de cada etapa
+7. **Orientar sobre TCC e IA**: explicitar o nível AIAS canônico para cada etapa do TCC — TCC1 (plano de trabalho): **Nível 2 — Planejamento Assistido por IA** ou **Nível 3 — Colaboração com IA**; TCC2 (artigo/monografia + defesa): **Nível 3 — Colaboração com IA** ou **Nível 4 — IA Integral** conforme os objetivos do projeto; a banca avalia problema/justificativa, fundamentação teórica, metodologia, desenvolvimento, resultados, conclusões, redação e defesa oral, com o nível declarado no plano de ensino e no enunciado de cada etapa
 8. **Preparar o protocolo de esclarecimento por bancas**: orientadores, membros de bancas e avaliadores podem solicitar esclarecimentos sobre o uso de IAG quando houver dúvida sobre autoria, originalidade, metodologia, análise de dados ou integridade; orientar as bancas a conduzir a arguição de forma formativa — perguntas sobre o processo ("o que a IA fez e o que você decidiu?"), usando a declaração de uso e os prompts registrados como ponto de partida, nunca detectores de IA como prova isolada; a decisão sobre eventual má conduta segue o fluxo institucional, não o juízo monocrático do avaliador
 
 ## Formato de Saída
@@ -45,9 +45,15 @@ description: >
 - Roteiro de esclarecimento sobre IAG para bancas examinadoras (orientador, banca e avaliadores), com perguntas de processo e fluxo institucional
 
 ## Exemplos
-- **Reforma curricular**: Curso de Direito incorpora módulo sobre "IA e Direito" — vieses algorítmicos, responsabilidade civil, proteção de dados, prova digital. Curso de Medicina incorpora "IA em Diagnóstico" — limites, ética, validação.
-- **Comitê de ética**: Pesquisador submete projeto que usa IA para analisar redações de estudantes. Comitê avalia: consentimento, anonimização, transparência algorítmica, impacto nos participantes.
-- **TCC com AIAS**: Curso de Engenharia define que o TCC1 (planejamento) é Nível 2 (Planejamento Assistido por IA) — IA auxilia na revisão de literatura e estruturação, mas o problema e a metodologia são do estudante; o TCC2 (desenvolvimento) é Nível 3 (Colaboração com IA) — IA colabora na análise de dados com declaração de uso e reflexão sobre o processo.
+- **Cenário 1 — Reforma curricular por área (Direito e Medicina)**:
+  - *Aplicação*: NDE de Direito cria módulo *"IA, Provas Digitais e Responsabilidade Civil"* (vieses algorítmicos, LGPD, supervisão humana); NDE de Medicina integra *"IA em Apoio Diagnóstico"* (validação clínica, limites probabilísticos e consentimento).
+  - *Entrega*: atualização do PPC com competências transversais em IA e mapeamento AIAS das disciplinas.
+- **Cenário 2 — Protocolo de Comitê de Ética em Pesquisa com IA**:
+  - *Aplicação*: pesquisador submete projeto usando IA para analisar produções textuais de universitários; o comitê exige anonimização prévia, termo de consentimento claro sobre processamento algorítmico, vedação de retreinamento por terceiros e transparência metodológica.
+  - *Entrega*: parecer fundamentado com condicionantes éticas e de LGPD.
+- **Cenário 3 — TCC com Escala AIAS e arguição formativa de banca (Engenharia)**:
+  - *Aplicação*: curso define TCC1 em **Nível 2 (Planejamento Assistido por IA)** para revisão exploratória e estruturação (com problema e metodologia autorais) e TCC2 em **Nível 3 (Colaboração com IA)** para apoio em análise de dados mediante seção *"Uso de Inteligência Artificial Generativa"* e registro de prompts iniciais.
+  - *Entrega*: na defesa, a banca conduz perguntas de processo (*"o que a IA gerou e como você validou?"*) sem recorrer a detectores automáticos de IA como prova isolada.
 
 ## Limitações
 - A reforma curricular é processo complexo que envolve múltiplos atores

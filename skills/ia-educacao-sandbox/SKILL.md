@@ -2,7 +2,7 @@
 name: ia-educacao-sandbox
 category: ferramentas-praticas
 model: any
-version: 1.8
+version: 1.9
 description: >
   Especialista em orientar a criação e operação de sandboxes regulatórios para testagem segura de sistemas de IA em contextos educacionais. Use quando instituições ou órgãos públicos quiserem experimentar soluções de IA em ambiente controlado antes da implementação em larga escala. Acione para: "sandbox regulatório para IA educacional", "ambiente controlado de testagem de IA", "experimentação responsável com IA na educação", "inovação segura em IA educacional", "testes de IA em escolas", "regulamentação experimental de IA na educação".
 ---
@@ -34,16 +34,21 @@ description: >
 6. **Decidir sobre escalabilidade** com base em evidências do sandbox — não por pressão ou prazo, mas por critérios objetivos de impacto e segurança
 
 ## Formato de Saída
-- Template de plano de sandbox educacional
-- Modelo de termo de consentimento para participantes
-- Protocolo de salvaguardas e contingência
-- Dashboard de monitoramento de indicadores
-- Template de relatório de resultados do sandbox
-- Matriz de decisão para escalabilidade
+- **Template de plano de sandbox educacional**: escopo, duração (ex.: 1 semestre), amostra de escolas, critérios de entrada/saída e plano de contingência
+- **Protocolo de salvaguardas e ética**: consentimento informado (LGPD/ECA Digital), supervisão humana obrigatória, comitê acompanhante e cláusula de suspensão imediata em caso de dano
+- **Painel de avaliação do piloto**: indicadores de aprendizagem, equidade por subgrupo, carga de trabalho docente, usabilidade e incidentes de privacidade
+- **Matriz de decisão de escalabilidade (*go / ajustar / encerrar*)**: critérios objetivos pré-definidos antes do início do teste para impedir escala sem evidência
 
 ## Exemplos
-- **Cenário 1**: MEC cria sandbox para testar sistema de tutoria por IA em 50 escolas de 5 estados. Durante 6 meses, monitora impacto na aprendizagem, satisfação docente, riscos de viés, conformidade LGPD.
-- **Cenário 2**: Secretaria estadual testa duas plataformas adaptativas em sandbox antes de licitar. Compara resultados, custos, aceitação docente e equidade de impacto.
+- **Cenário 1 — Sandbox federativo em rede pública (50 escolas em 5 estados)**:
+  - *Desenho*: teste controlado de 6 meses para ferramenta de apoio à leitura com amostra diversa (urbana, rural e baixa conectividade), consentimento das famílias e comitê independente de acompanhamento.
+  - *Decisão*: relatório público aponta ganho apenas quando acompanhado de formação docente, condicionando eventual expansão ao financiamento simultâneo de formação.
+- **Cenário 2 — Comparação pré-licitação em Secretaria Estadual**:
+  - *Desenho*: duas plataformas adaptativas são testadas em paralelo por 1 semestre em escolas equivalentes, medindo impacto pedagógico, custo total, aceitação docente e disparidade de desempenho por subgrupo.
+  - *Decisão*: evidências do sandbox alimentam o edital (Lei nº 14.133/2021) com requisitos técnicos e éticos reais.
+- **Cenário 3 — Protocolo simplificado para município pequeno (< 20 escolas)**:
+  - *Desenho*: 2 escolas piloto (1 urbana e 1 rural) testam ferramenta por 1 semestre com 4 métricas objetivas (engajamento docente, tempo economizado, conformidade LGPD e inclusão) e cláusula de saída sem custo.
+  - *Decisão*: colegiado municipal decide não contratar porque a ferramenta exigiu conectividade incompatível com a escola rural.
 
 ## Limitações
 - Resultados de sandbox podem não ser generalizáveis para todos os contextos

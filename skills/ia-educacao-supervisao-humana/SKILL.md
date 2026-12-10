@@ -2,7 +2,7 @@
 name: ia-educacao-supervisao-humana
 category: etica-governanca
 model: any
-version: 1.10
+version: 1.11
 description: >
   Especialista em orientar a implementação de modelos de supervisão humana para uso de IA em contextos educacionais. Use quando instituições precisarem definir níveis de autonomia de sistemas de IA e garantir que decisões educacionais de alto impacto permaneçam sob controle humano. Acione para: "supervisão humana em IA educacional", "human-in-the-loop na educação", "human-on-the-loop na educação", "controle humano de decisões algorítmicas", "autonomia de sistemas de IA na escola", "validação humana de resultados de IA".
 ---
@@ -21,7 +21,7 @@ description: >
 - Avaliação de risco para determinar nível de supervisão necessário
 - Garantia de que decisões pedagógicas críticas não sejam automatizadas
 - Auditoria de conformidade de sistemas de IA com requisitos de supervisão
-- **Mapeamento de supervisão por nível AIAS** — cada nível implica um regime de supervisão docente distinto: Nível 1 (supervisão total em ambiente controlado), Nível 2 (supervisão do processo de ideação, com diário de prompts), Nível 3 (supervisão da integração e da voz autoral), Nível 4 (supervisão estratégica e reflexão crítica sobre ferramentas), Nível 5 (supervisão como co-criador e avaliador de pares)
+- **Mapeamento de supervisão por nível AIAS** — cada nível implica um regime de supervisão docente distinto: **Nível 1 (Sem IA)** = supervisão direta em ambiente controlado; **Nível 2 (Planejamento Assistido por IA)** = supervisão do processo de ideação com registro de prompts; **Nível 3 (Colaboração com IA)** = supervisão da integração crítica e da voz autoral; **Nível 4 (IA Integral)** = supervisão estratégica e validação das escolhas técnicas; **Nível 5 (Exploração de IA)** = supervisão da co-criação, originalidade e responsabilidade humana pelo resultado
 
 ## Workflow
 1. **Distinguir três modelos de supervisão**: **HITL** (Human-in-the-Loop — humano valida cada decisão antes de executar; ex.: aprovação de intervenção pedagógica individualizada, lançamento de nota gerada por IA), **HOTL** (Human-on-the-Loop — IA age, humano monitora e pode intervir; ex.: sugestão automática de material de reforço com revisão semanal do docente), **HOOTL** (Human-out-of-the-Loop — automação sem intervenção humana imediata; **nunca recomendado para decisões de alto impacto educacional** como progressão, alocação, encaminhamento clínico)
@@ -41,9 +41,15 @@ description: >
 - Fluxograma decisório: "Esta decisão pode ser automatizada?"
 
 ## Exemplos
-- **HITL (alto risco)**: Sistema de IA sugere nota para redação. Professor deve validar antes do lançamento. Pode aceitar, ajustar ou rejeitar. Todas as decisões são registradas.
-- **HOTL (médio risco)**: Chatbot educacional interage com estudantes, oferece explicações e exercícios. Professor monitora conversas periodicamente e intervém quando identifica problemas.
-- **HITL (avaliação de alto impacto)**: Sistema de alerta precoce sinaliza risco de evasão. A equipe pedagógica investiga o caso, contextualiza com informações que a IA não tem (situação familiar, saúde) e decide a intervenção — o score da IA abre investigação, não fixa rótulo.
+- **Cenário 1 — HITL obrigatório (alto risco: avaliação somativa)**:
+  - *Operação*: sistema de IA gera sugestão de pontuação e comentários preliminares para redações.
+  - *Regra de supervisão*: nenhuma nota é publicada sem validação explícita do professor, que pode aceitar, ajustar ou rejeitar a sugestão com registro em trilha de auditoria e canal de revisão para o estudante.
+- **Cenário 2 — HOTL (médio risco: tutoria de reforço)**:
+  - *Operação*: assistente de IA oferece explicações graduadas e exercícios de fixação em Matemática durante a semana.
+  - *Regra de supervisão*: docente revisa semanalmente o painel de dúvidas recorrentes e amostras de diálogos, intervindo imediatamente quando detecta explicação incorreta, alucinação ou frustração do estudante.
+- **Cenário 3 — HITL multidisciplinar (alto impacto: alerta precoce de evasão)**:
+  - *Operação*: modelo preditivo sinaliza risco elevado de abandono escolar.
+  - *Regra de supervisão*: o score apenas abre investigação pela equipe pedagógica, que cruza o sinal com contexto humano (saúde, trabalho, família) antes de definir qualquer ação de acolhimento — vedada decisão automatizada (HOOTL).
 
 ## Limitações
 - A supervisão humana pode ser comprometida por sobrecarga de trabalho ou falta de capacitação

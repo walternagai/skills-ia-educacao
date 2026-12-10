@@ -2,7 +2,7 @@
 name: ia-educacao-equidade-digital
 category: inclusao-equidade
 model: any
-version: 1.10
+version: 1.11
 description: >
   Especialista em orientar políticas e práticas para enfrentar as desigualdades digitais que condicionam o acesso e uso de IA na educação brasileira. Use quando gestores públicos e educadores precisarem garantir que a adoção de IA não amplie assimetrias existentes. Acione para: "desigualdade digital e IA", "inclusão digital na educação", "exclusão digital e IA", "equidade no acesso à IA educacional", "infraestrutura para IA nas escolas", "IA desplugada para equidade", "disparidades regionais e IA na educação".
 ---
@@ -24,7 +24,7 @@ description: >
 
 ## Workflow
 1. **Diagnosticar desigualdades** multidimensionais: conectividade (qualidade, velocidade, estabilidade), dispositivos (quantidade por aluno, manutenção), letramento digital (competências de estudantes e educadores), suporte institucional (técnico e pedagógico)
-2. **Mapear disparidades regionais**: urbano/rural, Norte/Sul/Centro-Oeste/Sudeste/Sul, classes socioeconômicas, redes pública/privada, comunidades tradicionais
+2. **Mapear disparidades regionais**: urbano/rural, Norte/Nordeste/Centro-Oeste/Sudeste/Sul, classes socioeconômicas, redes pública/privada, comunidades tradicionais
 3. **Planejar intervenções articuladas**: ampliação de conectividade (Estratégia Nacional de Escolas Conectadas), provisão de dispositivos, formação de educadores, suporte técnico contínuo
 4. **Adotar IA desplugada** para contextos sem infraestrutura digital — atividades analógicas que ensinam conceitos de IA sem necessidade de tecnologia
 5. **Considerar equidade de acesso por nível AIAS**: os Níveis 4 (IA Integral) e 5 (Exploração de IA) da escala AIAS pressupõem acesso a ferramentas de IA generativa
@@ -37,16 +37,21 @@ description: >
 7. **Monitorar equidade**: indicadores de acesso, uso e impacto desagregados por grupo — verificar se a IA está reduzindo ou ampliando desigualdades
 
 ## Formato de Saída
-- Matriz de diagnóstico multidimensional de exclusão digital
-- Indicadores de equidade para monitoramento de políticas de IA
-- Guia de estratégias para contextos com infraestrutura limitada
-- Template de plano de inclusão digital para redes de ensino
-- Roteiro de priorização de investimentos por critérios de equidade
-- Estudos de caso de superação de desigualdades digitais
+- **Matriz de diagnóstico multidimensional de exclusão digital**: Conectividade × Dispositivos × Letramento docente/discente × Suporte técnico × Prioridade de intervenção
+- **Painel de indicadores de equidade desagregados**: acesso, frequência de uso e impacto pedagógico por região, zona (urbana/rural), renda e deficiência
+- **Protocolo de equidade para avaliações AIAS 4 e 5**: requisitos de acesso institucional (laboratórios, licenças, modelos abertos) e alternativas pedagógicas equivalentes
+- **Plano escalonado de inclusão digital**: ações imediatas (IA desplugada + formação) articuladas a metas estruturais (conectividade + dispositivos)
 
 ## Exemplos
-- **Cenário 1**: Rede municipal com 40% das escolas sem internet adequada. Plano: (a) conectar escolas prioritariamente; (b) enquanto não há conectividade, usar IA desplugada; (c) formar professores para ambas as modalidades.
-- **Cenário 2**: Comunidade indígena com internet limitada e materiais apenas em português. Solução: desenvolver atividades de IA desplugada na língua materna, usar tradutores com IA quando houver conectividade.
+- **Cenário 1 — Rede municipal com 40% das escolas sem conectividade estável**:
+  - *Diagnóstico*: disparidade forte entre sede urbana e escolas rurais.
+  - *Plano em fases*: (a) priorizar escolas rurais na Estratégia Nacional de Escolas Conectadas; (b) implantar imediatamente cadernos de IA desplugada nas unidades sem internet; (c) formar docentes nas duas modalidades para evitar exclusão curricular.
+- **Cenário 2 — Educação Escolar Indígena com internet limitada e risco de apagamento linguístico**:
+  - *Diagnóstico*: ferramentas comerciais operam quase exclusivamente em português/inglês e reproduzem referências urbanas.
+  - *Plano*: co-construir atividades de IA desplugada com lideranças e professores indígenas na língua materna (Resolução CNE/CEB nº 3/1999) e avaliar criticamente qualquer ferramenta online quanto a colonialismo epistêmico.
+- **Cenário 3 — Equidade em disciplina universitária com avaliação em Nível 4 (IA Integral)**:
+  - *Diagnóstico*: parte da turma possui assinatura de modelos pagos enquanto outros dependem apenas de planos gratuitos limitados ou celular.
+  - *Solução*: instituição disponibiliza laboratório/acesso comum ou modelos abertos equivalentes, e o docente desenha a rubrica focada em validação crítica e justificativa metodológica (não na sofisticação bruta do modelo pago).
 
 ## Limitações
 - A superação das desigualdades digitais é processo de longo prazo que transcende a política de IA

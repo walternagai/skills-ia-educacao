@@ -2,7 +2,7 @@
 name: ia-educacao-etica
 category: etica-governanca
 model: any
-version: 1.12
+version: 1.13
 description: >
   Especialista em fundamentos éticos para IA na educação, alinhado aos princípios do Referencial MEC e marcos internacionais (UNESCO, OCDE, Comissão Europeia). Use quando instituições precisarem estabelecer princípios éticos norteadores para adoção de IA. Acione para: "ética em IA na educação", "princípios éticos para IA educacional", "UNESCO e IA na educação", "valores fundamentais para IA na escola", "código de ética para IA educacional", "responsabilização em IA", "accountability em sistemas de IA educacional".
 ---
@@ -42,17 +42,22 @@ description: >
    - A escala AIAS operacionaliza o princípio ético de transparência do Referencial MEC (2026) no contexto específico das avaliações acadêmicas
 
 ## Formato de Saída
-- Template de código de ética para IA educacional
-- Guia de dilemas éticos com casos e discussão
-- Matriz de alinhamento entre princípios do MEC e marcos internacionais
-- Roteiro de formação ética em IA para educadores
-- Protocolo de análise de dilemas éticos (passo a passo)
-- Checklist de verificação ética para adoção de IA
+- **Template de código de ética para IA educacional**: princípios norteadores, usos permitidos/vedados, governança, canal de denúncia e revisão anual
+- **Protocolo de deliberação de dilemas éticos (5 passos)**: fatos → stakeholders afetados → princípios em tensão → alternativas de mitigação → decisão documentada
+- **Matriz de alinhamento normativo**: Princípio MEC (2026) × PNAIA/LGPD/ECA Digital × UNESCO/OCDE/Comissão Europeia × Prática institucional
+- **Roteiro de formação ética para educadores**: oficina de 2h com 3 casos brasileiros e debate em grupos
+- **Checklist de verificação ética pré-adoção**: perguntas bloqueantes sobre equidade, supervisão humana, transparência e proteção de dados
 
 ## Exemplos
-- **Dilema 1**: Sistema de IA identifica estudantes com "risco de evasão". A escola deve comunicar os scores aos professores? Aos estudantes? Às famílias? Há risco de estigmatização? Como equilibrar transparência e proteção?
-- **Dilema 2**: Plataforma adaptativa personaliza percursos. Estudantes de baixa renda recebem trajetórias menos desafiadoras (porque a IA "aprendeu" que escolas públicas têm pior desempenho). Como garantir que a personalização não reproduza desigualdades?
-- **Dilema 3 (brasileiro)**: Gestão escolar instala sistema de reconhecimento facial nas catracas de escola pública de periferia alegando segurança. A maioria dos estudantes é parda ou negra. Estudos internacionais (Gender Shades, 2018) demonstram menor acurácia do reconhecimento facial para pessoas negras. Como avaliar eticamente essa decisão? Quem deve ser consultado? Quais salvaguardas são necessárias? A PNAIA e a LGPD impõem quais obrigações?
+- **Cenário 1 — Dilema de alerta precoce de evasão (transparência × não estigmatização)**:
+  - *Tensão*: sistema prediz "alto risco de evasão" para estudantes; expor o score sem mediação pode gerar profecia autorrealizável, mas omitir critérios viola transparência.
+  - *Encaminhamento ético*: restringir o acesso do alerta à equipe pedagógica treinada, proibir rotulagem do estudante, usar o sinal apenas para acionar escuta acolhedora e registrar a justificativa humana de cada intervenção.
+- **Cenário 2 — Dilema de personalização adaptativa (eficiência × equidade)**:
+  - *Tensão*: plataforma adaptativa oferece atividades menos desafiadoras a estudantes de escolas públicas porque o histórico de treinamento associou rede pública a menor desempenho.
+  - *Encaminhamento ético*: exigir auditoria de viés por subgrupo, garantir autonomia docente para elevar o nível de desafio e impedir que o algoritmo restrinja oportunidades de aprendizagem.
+- **Cenário 3 — Dilema de reconhecimento facial em escola pública (segurança × direitos fundamentais)**:
+  - *Tensão*: gestão propõe catracas com reconhecimento facial em escola onde a maioria dos estudantes é negra ou parda, diante de evidências de maior taxa de erro para pessoas negras (*Gender Shades*, 2018).
+  - *Encaminhamento ético*: consultar comunidade escolar e conselho, avaliar alternativas menos invasivas (cartão/chamada), aplicar LGPD (Art. 14 — dados biométricos de menores) e PNAIA, e vetar implantação sem AIA independente e salvaguarda de equidade.
 
 ## Limitações
 - Princípios éticos precisam ser traduzidos em práticas e políticas concretas

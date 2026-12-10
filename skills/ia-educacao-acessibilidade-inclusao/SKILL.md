@@ -2,7 +2,7 @@
 name: ia-educacao-acessibilidade-inclusao
 category: inclusao-equidade
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em orientar o uso de IA para ampliar acessibilidade e promover inclusão educacional, alinhado à Lei Brasileira de Inclusão (LBI) e ao Desenho Universal para a Aprendizagem (DUA). Use quando educadores precisarem adaptar materiais, recursos e ambientes para estudantes com deficiência ou necessidades específicas. Acione para: "acessibilidade com IA", "inclusão educacional e IA", "tecnologia assistiva com IA", "DUA e IA", "LBI e IA na educação", "adaptação de materiais com IA para estudantes com deficiência".
 ---
@@ -37,15 +37,21 @@ description: >
 7. **Alinhar uso de IA assistiva à Escala AIAS**: no **Nível 1** (Sem IA), distinguir IA que compromete a validade da avaliação de tecnologia assistiva que garante participação equitativa — leitores de tela, síntese de voz, eye tracking e comunicação alternativa são accommodations legítimas mesmo em avaliações Nível 1; nos **Níveis 4 e 5**, garantir equidade de acesso às ferramentas de IA generativa para estudantes com deficiência — a dependência de IA pode ser maior, não menor, para esses estudantes
 
 ## Formato de Saída
-- Checklist de acessibilidade para materiais educacionais com IA
-- Guia de ferramentas de IA para acessibilidade (com descrição, aplicação, limitações)
-- Matriz de adequação: tipo de barreira → ferramenta de IA → estratégia pedagógica
-- Protocolo de implementação de recursos de acessibilidade com IA
-- Exemplos de materiais adaptados para diferentes deficiências
+- **Matriz de acessibilidade (Barreira × Ferramenta de IA × Estratégia DUA × Validação humana)**: mapeamento prático por tipo de deficiência e neurodiversidade
+- **Checklist de acessibilidade de materiais com IA**: contraste, texto alternativo auditado, legendagem revisada, compatibilidade com leitor de tela e VLibras
+- **Protocolo de acomodação na Escala AIAS**: regras explícitas garantindo que tecnologia assistiva (leitor de tela, TTS, CAA, controle por voz) é permitida em todos os níveis, inclusive **Nível 1 (Sem IA)**
+- **Guia de atuação articulada com o AEE**: divisão de papéis entre docente da sala comum, professor de AEE, intérprete de Libras e recursos de apoio com IA
 
 ## Exemplos
-- **Cenário 1 (deficiência visual)**: Estudante cego precisa acessar gráfico em livro didático. IA gera descrição textual detalhada do gráfico. Professor valida e complementa com explicação oral.
-- **Cenário 2 (TDAH)**: Estudante com dificuldade de concentração. IA simplifica texto longo em parágrafos curtos com destaques, oferece opção de áudio sincronizado e checkpoints de verificação de compreensão.
+- **Cenário 1 — Estudante com deficiência visual (acesso a gráficos e imagens)**:
+  - *Situação*: livro didático de Ciências traz gráfico complexo sem descrição textual.
+  - *Aplicação*: ferramenta de IA gera rascunho de audiodescrição estruturada (eixos, tendências, valores-chave); o professor e o AEE validam a precisão conceitual e complementam com material tátil ou explicação oral.
+- **Cenário 2 — Estudante com TDAH ou dislexia (DUA em leitura extensa)**:
+  - *Situação*: atividade de História exige análise de texto longo e denso.
+  - *Aplicação*: docente utiliza apoio de IA para gerar versão segmentada em blocos curtos com glossário de termos-chave e síntese de voz sincronizada, mantendo o mesmo rigor conceitual e objetivos de aprendizagem (múltiplas formas de representação).
+- **Cenário 3 — Acomodação em avaliação Nível 1 (Sem IA) para estudante com deficiência motora**:
+  - *Situação*: prova presencial em **Nível 1 (Sem IA)** no Ensino Superior.
+  - *Aplicação*: estudante utiliza ditado por voz / teclado preditivo assistivo como tecnologia assistiva de acessibilidade (garantida pela LBI), sem acesso a geração de conteúdo por IA — garantindo equidade sem comprometer a validade avaliativa.
 
 ## Limitações
 - Ferramentas de IA podem ter desempenho limitado para línguas indígenas e variedades regionais do português

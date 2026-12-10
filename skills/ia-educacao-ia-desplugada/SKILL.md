@@ -2,7 +2,7 @@
 name: ia-educacao-ia-desplugada
 category: ferramentas-praticas
 model: any
-version: 1.9
+version: 1.10
 description: >
   Especialista em desenvolver e aplicar atividades de IA desplugada — sem necessidade de dispositivos digitais — para ensinar conceitos fundamentais de IA em contextos com infraestrutura limitada. Use quando educadores precisarem promover letramento em IA em escolas sem conectividade ou dispositivos. Acione para: "IA desplugada", "ensino de IA sem tecnologia", "atividades desplugadas de IA", "letramento em IA sem internet", "conceitos de IA com atividades analógicas", "inclusão digital com IA desplugada", "IA para escolas sem infraestrutura".
 ---
@@ -34,17 +34,24 @@ description: >
 6. **Articular com atividades plugadas** quando houver infraestrutura disponível — usar a base conceitual da IA desplugada para compreender ferramentas reais
 
 ## Formato de Saída
-- Banco de 20+ atividades de IA desplugada com instruções completas
-- Kit de materiais imprimíveis para atividade desplugada (preto e branco, baixo custo)
-- Mapa conceito-atividade: qual conceito ensinar com qual atividade
-- Guia de facilitação para educadores (como conduzir cada atividade)
-- Matriz de progressão: atividades por faixa etária e nível de complexidade
-- Template de planejamento de sequência didática de IA desplugada
-- Exemplos de conexão entre atividades desplugadas e ferramentas reais
+- **Ficha de atividade de IA desplugada (4 etapas)**: Contextualização → Dinâmica analógica → Reflexão conceitual → Ponte opcional para ferramenta plugada (com tempo, faixa etária e materiais de baixo custo)
+- **Kit imprimível preto e branco (A4)**: cartas de classificação, tabuleiros de decisão e fichas de registro reproduzíveis em qualquer escola
+- **Mapa conceito × atividade**: Dados / Padrões / Classificação / Árvore de Decisão / Rede Neural / Viés × Atividade recomendada × Etapa (EF1, EF2, EM)
+- **Guia de mediação docente**: perguntas-chave para transformar a brincadeira em compreensão crítica do funcionamento da IA
 
 ## Exemplos
-- **Atividade "Máquina de Classificação" (6-10 anos)**: Estudantes recebem cartas com figuras de animais. Devem criar regras para classificá-los (tamanho, habitat, alimentação). Aprendem que IA também classifica com base em regras aprendidas de dados.
-- **Atividade "Rede Neural Humana" (11-14 anos)**: Grupo de estudantes simula uma rede neural: uns são "neurônios de entrada" (recebem características), outros "neurônios ocultos" (processam), outros "neurônios de saída" (dão a resposta). Aprendem como a informação flui e como pesos são ajustados.
+- **Cenário 1 — "Máquina de Classificação" (6–10 anos, EF1)**:
+  - *Materiais*: 20 cartões A4 com animais desenhados.
+  - *Dinâmica*: grupos criam regras para separar os animais (habitat, tamanho, alimentação) e depois recebem um "animal surpresa" (ex.: ornitorrinco ou pinguim) que quebra a regra.
+  - *Reflexão*: estudantes percebem que sistemas de IA aprendem regras a partir de exemplos e erram quando encontram casos fora do conjunto de treinamento.
+- **Cenário 2 — "Rede Neural Humana" (11–14 anos, EF2)**:
+  - *Materiais*: fichas numeradas e barbante no pátio ou sala.
+  - *Dinâmica*: estudantes atuam como camada de entrada (atributos de uma fruta), camada oculta (somam pontos conforme "pesos") e camada de saída (decidem a fruta); quando erram, ajustam os pesos na rodada seguinte.
+  - *Reflexão*: desmistifica "caixa-preta" e mostra que o aprendizado de máquina é ajuste matemático de pesos, não pensamento humano.
+- **Cenário 3 — "Baralho Enviesado" (14–17 anos, Ensino Médio)**:
+  - *Materiais*: dois baralhos de perfis fictícios (um equilibrado e outro com sub-representação regional/racial).
+  - *Dinâmica*: grupos treinam manualmente um "classificador de bolsas de estudo" usando cada baralho e comparam os erros cometidos na fase de teste.
+  - *Reflexão*: conecta diretamente dados desbalanceados a viés algorítmico e equidade sem precisar de computadores.
 
 ## Limitações
 - Atividades desplugadas não substituem completamente a experiência com ferramentas reais de IA

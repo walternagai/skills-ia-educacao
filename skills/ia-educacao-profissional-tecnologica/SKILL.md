@@ -2,7 +2,7 @@
 name: ia-educacao-profissional-tecnologica
 category: niveis-ensino
 model: any
-version: 1.9
+version: 1.10
 description: >
   Especialista em orientar a integração da IA na Educação Profissional e Tecnológica (EPT), alinhando competências digitais às demandas do mundo do trabalho em transformação. Use quando gestores e educadores da EPT precisarem atualizar currículos e práticas para incorporar IA. Acione para: "IA na Educação Profissional", "EPT e IA", "competências digitais para o trabalho com IA", "currículo técnico com IA", "inovação em educação profissional com IA", "parcerias estratégicas para IA na EPT".
 ---
@@ -34,17 +34,22 @@ description: >
 8. **Promover pesquisa aplicada** em IA para soluções do mundo do trabalho — inovação orientada a problemas reais, com potencial de transferência tecnológica
 
 ## Formato de Saída
-- Matriz de competências em IA para EPT por eixo tecnológico
-- Template de plano de curso com integração transversal de IA
-- Modelo de acordo de parceria com setor produtivo
-- Roteiro de projetos práticos de IA aplicada
-- Guia de governança de IA para instituições de EPT
-- Estudos de caso de integração de IA na EPT
+- **Matriz de competências em IA para EPT por eixo tecnológico (CNCT)**: competência técnica × aplicação de IA × competência ética/crítica × nível AIAS sugerido
+- **Template de plano de curso/módulo com integração transversal de IA**: objetivos, prática profissional simulada, regras AIAS e avaliação de desempenho
+- **Modelo de acordo de parceria com setor produtivo**: escopo de problemas reais, governança de dados (LGPD), propriedade intelectual e supervisão
+- **Roteiro de projeto aplicado com IA**: problema do setor, validação técnica pelo estudante, supervisão humana e entrega
+- **Guia de governança de IA para instituições de EPT**: critérios de ética, segurança do trabalho, privacidade e responsabilização
 
 ## Exemplos
-- **Curso Técnico em Agronegócio (SENAI/SENAR)**: Módulo de "Agricultura de Precisão com IA" — imagens de satélite (AgroAPI, Embrapa), análise de solo com IA, previsão de safras, rastreabilidade com blockchain. Projeto prático com cooperativa local do município; dados reais do INPE/PRODES para contextualizar desmatamento e uso do solo.
-- **Curso Técnico em Enfermagem**: Módulo de "IA Aplicada à Saúde" — como funcionam sistemas de triagem inteligente (ex.: classificação de risco nas UPAs), como o técnico valida sugestões da IA, ética no uso de dados de pacientes (LGPD + CFM), o que a IA não pode decidir sozinha (diagnóstico, medicação).
-- **Curso Técnico em Mecatrônica (Indústria 4.0)**: Módulo de "Manutenção Preditiva com IA" — sensores IoT coletam dados de máquinas, IA prevê falhas, estudantes interpretam alertas, validam com o supervisor e planejam a intervenção; discussão sobre o papel do técnico na decisão final.
+- **Cenário 1 — Curso Técnico em Agronegócio (Nível 4 — IA Integral)**:
+  - *Prática*: módulo *"Agricultura de Precisão com IA"* usando imagens de satélite (AgroAPI/Embrapa) e dados públicos do INPE/PRODES para análise de uso do solo e previsão de manejo com cooperativa local.
+  - *Avaliação*: validação técnica das recomendações geradas pela IA em campo/estudo de caso e defesa oral dos limites do modelo para o produtor.
+- **Cenário 2 — Curso Técnico em Enfermagem (Nível 3 — Colaboração com IA)**:
+  - *Prática*: módulo *"IA Aplicada à Saúde"* analisando fluxos de triagem inteligente em UPAs, limites éticos e regulatórios (LGPD + normas do CFM/COFEN) e fronteira inegociável da decisão clínica humana.
+  - *Avaliação*: estudo de caso simulado no qual o estudante identifica falhas de sugestão algorítmica e justifica o encaminhamento seguro do paciente.
+- **Cenário 3 — Curso Técnico em Mecatrônica / Indústria 4.0 (Nível 4 — IA Integral ou Nível 5 — Exploração de IA)**:
+  - *Prática*: módulo *"Manutenção Preditiva com IA"* com dados de sensores IoT para antecipação de falhas em equipamentos; estudantes interpretam alertas, validam com inspeção física/supervisor e elaboram ordem de intervenção.
+  - *Avaliação*: relatório de diagnóstico + justificativa de falsos positivos/negativos e decisão final de parada de máquina.
 
 ## Limitações
 - A integração transversal requer coordenação curricular e formação de docentes

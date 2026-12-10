@@ -2,7 +2,7 @@
 name: ia-educacao-formacao-inicial-docente
 category: formacao-docente
 model: any
-version: 1.14
+version: 1.15
 description: >
   Especialista em orientar a incorporação da IA nos cursos de licenciatura, preparando futuros professores para o uso pedagógico crítico da tecnologia e para o ensino de fundamentos de IA na Educação Básica. Use quando coordenadores e formadores de licenciaturas precisarem atualizar currículos. Acione para: "IA nas licenciaturas", "formação inicial de professores e IA", "currículo de licenciatura com IA", "futuros professores e IA", "ensino de fundamentos de IA na licenciatura", "preparação de docentes para era da IA".
 ---
@@ -33,17 +33,20 @@ description: >
 8. **Avaliar impacto**: acompanhamento de egressos e suas práticas com IA, análise de como a formação se reflete na atuação profissional
 
 ## Formato de Saída
-- Matriz de competências em IA para licenciaturas
-- Ementa de disciplina de IA para educadores
-- Roteiro de atividades práticas com IA para licenciandos
-- Protocolo de microensino com feedback de IA
-- Instrumento de avaliação de competências em IA
-- Guia de integração transversal de IA no currículo de licenciatura
+- **Matriz de competências em IA para licenciaturas**: alinhada à BNC-Formação (Resolução CNE/CP nº 2/2019), Saberes Digitais Docentes (MEC, 2024) e UNESCO (2024b)
+- **Ementa completa de disciplina (60h)**: objetivos, unidades (sobre IA e com IA), bibliografia ABNT e avaliação com Escala AIAS
+- **Protocolo de microensino com feedback duplo**: planejamento assistido por IA → microaula presencial → devolutiva estruturada (pares + professor formador + IA) → reflexão crítica
+- **Roteiro de observação para estágio supervisionado**: guia de análise do uso real de tecnologias/IA nas escolas parceiras (adequação etária, LGPD, supervisão docente)
+- **Guia de integração transversal** de IA nas disciplinas de didática, prática de ensino e metodologia específica
 
 ## Exemplos
-- **Disciplina obrigatória**: "Tecnologias Digitais e IA na Educação" — 60h, aborda fundamentos de IA, ética, ferramentas, planejamento com IA, avaliação, letramento em IA para EB.
-- **Atividade prática**: Licenciando planeja aula com apoio de IA, executa microaula com colegas, recebe feedback da IA e do professor formador, reflete sobre o processo.
-- **Exercício de AIAS**: Dado um objetivo de aprendizagem, o licenciando escolhe o nível AIAS adequado e redige o enunciado da avaliação correspondente, declarando o nível e o racional pedagógico.
+- **Cenário 1 — Disciplina obrigatória "Tecnologias Digitais e IA na Educação" (60h)**:
+  - *Estrutura*: 20h de fundamentos, ética, vieses e LGPD/ECA Digital (*sobre IA*); 20h de planejamento didático, DUA e redesenho avaliativo com AIAS (*com IA*); 20h de oficina de IA desplugada e projetos para a Educação Básica.
+  - *Avaliação*: portfólio reflexivo de planos de aula curados + seminário de análise crítica.
+- **Cenário 2 — Microensino com curadoria crítica (Prática de Ensino)**:
+  - *Dinâmica*: licenciando gera rascunho de plano de aula com IA, documenta as falhas factuais/contextuais corrigidas na curadoria, ministra microaula de 15 minutos aos colegas e compara o feedback de pares e do professor formador com sugestões de uma rubrica apoiada por IA.
+- **Cenário 3 — Oficina prática de Escala AIAS e estágio supervisionado**:
+  - *Dinâmica*: a partir de um objetivo da BNCC, cada licenciando seleciona o nível AIAS adequado (**1 — Sem IA** a **5 — Exploração de IA**), redige o enunciado com declaração explícita e, no estágio supervisionado, registra um estudo de caso sobre como a escola parceira lida com transparência e proteção de dados.
 
 ## Limitações
 - A reforma curricular de licenciaturas envolve aprovação em colegiados e órgãos reguladores

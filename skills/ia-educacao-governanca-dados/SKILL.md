@@ -2,7 +2,7 @@
 name: ia-educacao-governanca-dados
 category: etica-governanca
 model: any
-version: 1.10
+version: 1.11
 description: >
   Especialista em estruturar políticas de governança de dados para uso de IA em contextos educacionais, em conformidade com a LGPD e o ECA Digital. Use quando instituições educacionais precisarem estabelecer regras claras para coleta, uso, armazenamento e proteção de dados de estudantes e educadores. Acione para: "governança de dados educacionais", "LGPD na educação com IA", "proteção de dados de estudantes", "política de dados para IA educacional", "consentimento informado na educação", "ECA Digital e proteção de dados".
 ---
@@ -35,16 +35,23 @@ description: >
 9. **Alinhar política de dados à Escala AIAS** — nos Níveis 3, 4 e 5, estudantes interagem com ferramentas de IA generativa externas à instituição; verificar conformidade LGPD de cada ferramenta antes de incluí-la em avaliações; não exigir que estudantes criem contas em plataformas sem verificação de conformidade; preferir ferramentas institucionais ou com contratos de proteção de dados firmados com a instituição
 
 ## Formato de Saída
-- Template de política de governança de dados para instituições educacionais
-- Matriz RACI de papéis e responsabilidades
-- Modelo de termo de consentimento informado (para menores e adultos)
-- Checklist de conformidade LGPD para plataformas de IA
-- Protocolo de resposta a incidentes de segurança
-- Guia de direitos dos titulares (acesso, correção, exclusão, portabilidade)
+- **Template de política de governança de dados educacionais**: inventário de sistemas, bases legais (LGPD), retenção/descarte, segurança e governança de ferramentas em Níveis 3–5 AIAS
+- **Matriz RACI de proteção de dados**: Controlador (instituição) × Operador (fornecedor) × Encarregado (DPO) × Docentes × Famílias/Titulares
+- **Estrutura de RIPD (Art. 38 LGPD)**: sistema, finalidade, categorias de dados (incluindo menores), riscos mapeados, salvaguardas e parecer do DPO
+- **Modelo de termo de consentimento informado** (responsáveis de menores e maiores de idade) em linguagem simples
+- **Checklist de conformidade LGPD para contratação e adoção de plataformas de IA**
+- **Fluxo de atendimento a titulares e resposta a incidentes** com prazos legais (Art. 18 e Art. 48 da LGPD)
 
 ## Exemplos
-- **Cenário 1**: Secretaria de Educação contrata plataforma adaptativa. Antes, exige: política de dados do fornecedor, avaliação de impacto, cláusulas contratuais de proteção, comprovação de anonimização.
-- **Cenário 2**: Família solicita acesso aos dados coletados do filho em plataforma de IA. Escola deve ter processo claro para atender em prazo legal, com linguagem acessível.
+- **Cenário 1 — Contratação de plataforma adaptativa por Secretaria de Educação**:
+  - *Situação*: rede municipal avalia contratar plataforma com IA que coleta desempenho e tempo de resposta de 12 mil estudantes do Ensino Fundamental.
+  - *Encaminhamento*: exigir antes da assinatura: mapeamento de dados mínimos, RIPD aprovado pelo DPO, cláusula de proibição de retreinamento comercial e compartilhamento com terceiros, criptografia/anonimização e plano de descarte ao fim do contrato.
+- **Cenário 2 — Requisição de titular por família (Art. 18 da LGPD)**:
+  - *Situação*: responsável solicita cópia e exclusão dos dados de interação do filho armazenados em plataforma escolar com IA.
+  - *Encaminhamento*: protocolo institucional encaminha o pedido ao DPO, confirma identidade do responsável, extrai relatório em linguagem acessível dentro do prazo legal e registra a exclusão ou a base legal que justifica retenção obrigatória (ex.: histórico escolar).
+- **Cenário 3 — Uso de IA generativa em disciplina universitária (Nível 3 — Colaboração com IA)**:
+  - *Situação*: docente quer exigir uso de ferramenta externa gratuita de IA generativa em trabalho com dados reais de pacientes/empresas parceiras.
+  - *Encaminhamento*: vetar inserção de dados pessoais ou sigilosos em ferramentas sem contrato institucional de proteção de dados; usar dados anonimizados ou sintéticos e oferecer ferramenta institucional aprovada ou alternativa equitativa.
 
 ## Limitações
 - Não substitui assessoria jurídica especializada em LGPD

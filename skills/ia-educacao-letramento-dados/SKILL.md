@@ -2,7 +2,7 @@
 name: ia-educacao-letramento-dados
 category: inclusao-equidade
 model: any
-version: 1.11
+version: 1.12
 description: >
   Especialista em desenvolver competências de alfabetização em dados para educadores e estudantes no contexto da IA educacional. Use quando for necessário capacitar profissionais da educação para compreender o ciclo de vida dos dados, avaliar criticamente informações geradas por IA e reconhecer o papel central dos dados no funcionamento dos sistemas. Acione para: "alfabetização em dados", "letramento de dados com IA", "ciclo de vida dos dados", "avaliar informações geradas por IA", "dados e IA na educação", "qualidade dos dados em sistemas de IA".
 ---
@@ -34,14 +34,21 @@ description: >
 7. **Fornecer estratégias práticas** para verificação de informações geradas por IA: triangulação de fontes, checagem factual, identificação de vieses, validação cruzada
 
 ## Formato de Saída
-- Explicação didática do ciclo de vida dos dados com diagrama conceitual
-- Checklist de avaliação de qualidade de dados (5-7 critérios)
-- Roteiro de verificação de informações geradas por IA (passo a passo)
-- Atividades práticas para sala de aula sobre letramento de dados
+- **Mapa do ciclo de vida dos dados educacionais**: Coleta → Processamento → Treinamento → Armazenamento → Compartilhamento → Descarte (com riscos e deveres LGPD em cada etapa)
+- **Checklist de avaliação crítica de dados (6 critérios)**: origem, recorte temporal, cobertura/representatividade, método de coleta, ausências relevantes e adequação ao contexto brasileiro
+- **Roteiro de auditoria de informações geradas por IA**: extração de alegações numéricas → triangulação em bases públicas (INEP, IBGE, TIC Educação) → registro de divergências
+- **Sequência de atividades práticas em sala** usando dados reais brasileiros (Censo Escolar, SAEB, ENEM, PNAD)
 
 ## Exemplos
-- **Cenário 1**: Professor recebeu relatório de uma plataforma adaptativa sobre desempenho dos alunos. Precisa avaliar se os dados que alimentam o sistema são representativos da turma (incluindo alunos com deficiência, de diferentes origens socioeconômicas).
-- **Cenário 2**: Estudantes usaram IA generativa para pesquisa escolar. Professor orienta verificação cruzada: comparar resposta com 2 fontes confiáveis, identificar possíveis alucinações, avaliar se a IA considerou fontes brasileiras.
+- **Cenário 1 — Leitura crítica de relatório de plataforma adaptativa (Formação docente)**:
+  - *Situação*: docente recebe painel automatizado indicando "baixo engajamento" de 30% da turma.
+  - *Aplicação*: aplica o checklist de qualidade de dados e identifica que o sistema não distingue falta de conectividade residencial de desinteresse, nem considera adaptações de estudantes com deficiência — corrigindo a interpretação antes de agir.
+- **Cenário 2 — Triangulação de dados gerados por IA em pesquisa escolar (Ensino Médio — Nível 3 AIAS)**:
+  - *Situação*: estudantes geram panorama sobre acesso à internet nas escolas brasileiras com apoio de IA.
+  - *Aplicação*: comparam os números fornecidos pela IA com os microdados públicos da pesquisa **TIC Educação (CGI.br)** e do **Censo Escolar (INEP)**, documentando alucinações numéricas e sub-representação de escolas rurais.
+- **Cenário 3 — Oficina com famílias sobre economia dos dados**:
+  - *Situação*: escola realiza reunião para explicar por que recusa aplicativos gratuitos que monetizam perfis infantis.
+  - *Aplicação*: usa o mapa do ciclo de vida dos dados em linguagem acessível para mostrar o que é coletado, como ocorre o perfilamento comportamental e quais direitos a LGPD e o ECA Digital asseguram.
 
 ## Limitações
 - Não cobre aspectos técnicos de engenharia de dados (bancos de dados, ETL, pipelines)

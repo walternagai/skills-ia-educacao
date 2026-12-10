@@ -2,7 +2,7 @@
 name: ia-educacao-transparencia-explicabilidade
 category: etica-governanca
 model: any
-version: 1.9
+version: 1.10
 description: >
   Especialista em orientar instituições educacionais sobre requisitos de transparência e explicabilidade de sistemas de IA. Use quando for necessário avaliar se ferramentas de IA atendem a padrões mínimos de clareza sobre seu funcionamento, dados utilizados e critérios de decisão. Acione para: "transparência em IA educacional", "explicabilidade de sistemas de IA", "caixa-preta na educação", "sistemas de IA interpretáveis", "comunicação sobre IA para comunidade escolar", "contestação de decisões automatizadas na educação".
 ---
@@ -35,16 +35,21 @@ description: >
 6. **Garantir possibilidade de contestação** de decisões automatizadas — procedimento claro, canal de recurso, revisão humana, prazo de resposta
 
 ## Formato de Saída
-- Checklist de transparência para avaliação de sistemas de IA
-- Template de documento de informações ao usuário (linguagem acessível)
-- Guia de níveis de explicabilidade por tipo de aplicação
-- Modelo de procedimento de contestação de decisões automatizadas
-- Modelo de carta de transparência para famílias — "o que o sistema de IA da escola faz com os dados do seu filho" (linguagem não técnica)
-- Matriz de proporcionalidade: risco × nível de transparência exigido
+- **Matriz de proporcionalidade**: Nível de risco da aplicação × Grau de transparência exigido × Explicabilidade mínima × Prazo de contestação (Art. 20 LGPD)
+- **Checklist de transparência para contratação/adoção**: finalidade, dados usados, limitações conhecidas, opacidade (caixa-preta/cinza/branca) e trilha de auditoria
+- **Kit de comunicação em 3 camadas**: ficha técnica (gestão/TI), guia pedagógico (docentes) e **carta de transparência para famílias** em linguagem simples
+- **Modelo de protocolo de contestação de decisões automatizadas**: formulário, prazo de resposta, revisão humana qualificada e devolutiva fundamentada
 
 ## Exemplos
-- **Cenário 1**: Plataforma de IA recomenda que estudante mude de turma com base em desempenho. Escola deve: (a) comunicar critérios da recomendação; (b) explicar por que a recomendação foi feita; (c) oferecer canal para contestação com revisão humana.
-- **Cenário 2**: Fornecedor afirma que sistema é "caixa-preta" e não pode explicar resultados. Instituição deve exigir documentação mínima e, se não for possível, reavaliar a adoção.
+- **Cenário 1 — Recomendação automatizada de remanejamento de turma (alto impacto)**:
+  - *Situação*: plataforma sugere transferir estudante para turma de reforço com base em pontuação algorítmica.
+  - *Ação exigida*: (a) informar quais variáveis pesaram na recomendação (explicabilidade); (b) impedir efetivação automática sem validação pedagógica; (c) garantir à família e ao estudante canal formal de contestação e revisão humana (Art. 20 da LGPD).
+- **Cenário 2 — Fornecedor recusa documentação alegando "segredo industrial" (caixa-preta)**:
+  - *Situação*: empresa de EdTech afirma que não pode explicar critérios de pontuação de sua ferramenta de avaliação.
+  - *Ação exigida*: exigir ao menos transparência funcional (variáveis de entrada, limites conhecidos, métricas de erro por subgrupo e política de dados); diante da recusa em aplicação de alto impacto, contraindicar a adoção.
+- **Cenário 3 — Transparência preventiva em disciplina universitária via Escala AIAS**:
+  - *Situação*: docentes de um curso têm regras implícitas e divergentes sobre uso de IA, gerando insegurança e conflitos de integridade.
+  - *Ação exigida*: publicar no plano de ensino e no cabeçalho de cada atividade o nível AIAS autorizado (**1 — Sem IA** a **5 — Exploração de IA**) e o formato de declaração esperada, operacionalizando a transparência antes da realização da tarefa.
 
 ## Limitações
 - Sistemas complexos (redes neurais profundas) têm limitações técnicas de explicabilidade
